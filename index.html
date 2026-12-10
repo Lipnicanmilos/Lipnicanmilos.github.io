@@ -976,7 +976,8 @@ for (let i = 0; i < N; i++) {
 function label(text, color) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 128;
   const g = c.getContext('2d');
-  g.font = '600 52px "Overpass Mono", monospace';
+  let fs = 52; g.font = `600 ${fs}px "Overpass Mono", monospace`;
+  while (g.measureText(text).width > 420 && fs > 28) { fs -= 2; g.font = `600 ${fs}px "Overpass Mono", monospace`; }
   const w = Math.min(500, g.measureText(text).width + 70);
   g.fillStyle = 'rgba(6,8,11,.88)'; g.beginPath(); g.roundRect((512 - w) / 2, 22, w, 84, 42); g.fill();
   g.strokeStyle = color; g.lineWidth = 4; g.stroke();
@@ -1007,18 +1008,31 @@ for (const [bx, by, bz, ph] of [[-34, 60, -150, 0], [16, 70, -175, 2.1], [56, 56
   satellites.push({ g, bx, by, bz, ph, led });
 }
 
-// Backend: spracovanie v Pythone a zápis do databázy (vpravo nad cestou, ide s kamerou)
-const PY_OFF = new THREE.Vector3(16, 15, -52), DB_OFF = new THREE.Vector3(28, 10, -64);
+// Backend (vpravo nad cestou, ide s kamerou): šifrovaný kanál TLS → databáza → webová stránka s dátami
+const SEC_OFF = new THREE.Vector3(18, 19, -52), DB_OFF = new THREE.Vector3(28, 12, -60), WEB_OFF = new THREE.Vector3(39, 16.5, -62);
+const DB_MID = DB_OFF.clone().setY(DB_OFF.y + 1.35);
 const backend = new THREE.Group(); scene.add(backend);
-const pyGroup = new THREE.Group(); pyGroup.position.copy(PY_OFF); backend.add(pyGroup);
-const hexGeo = new THREE.CylinderGeometry(2.6, 2.6, 3.2, 6);
-pyGroup.add(new THREE.Mesh(hexGeo, new THREE.MeshStandardMaterial({ color: 0x0f1a2b, metalness: .6, roughness: .35, transparent: true, opacity: .6, fog: false })));
-const pyEdgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(.6, 1.1, 2.4), fog: false });
-pyGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), pyEdgeMat));
-const pyCore = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.0, .45), fog: false }));
-pyGroup.add(pyCore);
-const pyTag = label('PYTHON', '#FFD43B'); pyTag.position.set(0, 3.7, 0); pyGroup.add(pyTag);
+const GREEN = new THREE.Color(.75, 2.6, 1.4);
 
+// Zámok = šifrovaná komunikácia (otvorené dáta z auta sa tu zašifrujú)
+const secGroup = new THREE.Group(); secGroup.position.copy(SEC_OFF); backend.add(secGroup);
+const lockMat = new THREE.MeshStandardMaterial({ color: 0xb9c3cf, metalness: .85, roughness: .25, emissive: 0x0c2a1c, fog: false });
+const lockBody = new THREE.Mesh(new THREE.BoxGeometry(3, 2.4, 1.1), lockMat); lockBody.position.y = -.6;
+const shackle = new THREE.Mesh(new THREE.TorusGeometry(.95, .22, 12, 32, Math.PI), lockMat); shackle.position.y = .6;
+secGroup.add(lockBody, shackle);
+const holeMat = new THREE.MeshBasicMaterial({ color: 0x06080b, fog: false });
+for (const zz of [.56, -.56]) {
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .05, 16), holeMat);
+  hole.rotation.x = Math.PI / 2; hole.position.set(0, -.45, zz); secGroup.add(hole);
+  const slot = new THREE.Mesh(box, holeMat); slot.scale.set(.12, .45, .05); slot.position.set(0, -.75, zz); secGroup.add(slot);
+}
+const shieldMat = new THREE.LineBasicMaterial({ color: new THREE.Color(.3, .95, .55), transparent: true, opacity: .22, fog: false });
+const shield = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(3.3, 1)), shieldMat);
+secGroup.add(shield);
+const secTag = label('ENCRYPTED · TLS', '#5FD39A'); secTag.position.set(0, 4.4, 0); backend.add(secTag);
+secTag.position.copy(SEC_OFF).setY(SEC_OFF.y + 4.4);
+
+// Databáza
 const dbGroup = new THREE.Group(); dbGroup.position.copy(DB_OFF); backend.add(dbGroup);
 const diskGeo = new THREE.CylinderGeometry(2.6, 2.6, 1, 40);
 const diskMat = new THREE.MeshStandardMaterial({ color: 0x16202c, metalness: .7, roughness: .3, emissive: 0x0a1018, fog: false });
@@ -1029,29 +1043,83 @@ for (let k = 0; k < 3; k++) {
   for (const yy of [-.5, .5]) { const r = new THREE.Mesh(ringGeo, ringMat); r.rotation.x = Math.PI / 2; r.position.y = k * 1.35 + yy; dbGroup.add(r); }
 }
 const dbTag = label('DATABASE', '#F4A340'); dbTag.position.set(0, 5.3, 0); dbGroup.add(dbTag);
-const link = new THREE.Line(new THREE.BufferGeometry().setFromPoints([PY_OFF, DB_OFF.clone().setY(DB_OFF.y + 1.35)]),
-  new THREE.LineDashedMaterial({ color: 0x4a5d75, dashSize: .6, gapSize: .5, fog: false }));
-link.computeLineDistances(); backend.add(link);
-let pyFlash = 0, dbFlash = 0;
 
-// Dátové pakety letia po oblúku: modré = surový záznam (auto / brána → Python), jantárové = spracovaný zápis (Python → DB)
+// Šifrovaný tunel zámok → DB (zašifrované pakety letia presne po ňom)
+const TUNNEL_LIFT = 3;
+const tunnelCurve = new THREE.QuadraticBezierCurve3(SEC_OFF.clone(),
+  SEC_OFF.clone().add(DB_MID).multiplyScalar(.5).setY((SEC_OFF.y + DB_MID.y) / 2 + TUNNEL_LIFT), DB_MID.clone());
+backend.add(new THREE.Mesh(new THREE.TubeGeometry(tunnelCurve, 40, .55, 12, false),
+  new THREE.MeshBasicMaterial({ color: new THREE.Color(.3, .95, .55), transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })));
+backend.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.TubeGeometry(tunnelCurve, 20, .55, 6, false), 30),
+  new THREE.LineBasicMaterial({ color: new THREE.Color(.3, .95, .55), transparent: true, opacity: .18, fog: false })));
+
+// Webová stránka: dáta z DB sa zobrazujú naživo (prekresľuje sa pri každom zápise)
+const webCanvas = document.createElement('canvas'); webCanvas.width = 1024; webCanvas.height = 640;
+const webTex = new THREE.CanvasTexture(webCanvas); webTex.colorSpace = THREE.SRGBColorSpace; webTex.anisotropy = 8;
+const webGroup = new THREE.Group(); webGroup.position.copy(WEB_OFF); webGroup.rotation.y = -.55; backend.add(webGroup);
+webGroup.add(new THREE.Mesh(new THREE.PlaneGeometry(13, 8.125), new THREE.MeshBasicMaterial({ map: webTex, color: new THREE.Color(.95, .95, .95), alphaTest: .5, fog: false })));
+const webBack = new THREE.Mesh(new THREE.PlaneGeometry(13, 8.125), new THREE.MeshBasicMaterial({ color: 0x0b1016, fog: false }));
+webBack.rotation.y = Math.PI; webBack.position.z = -.02; webGroup.add(webBack);
+const webTag = label('WEB DASHBOARD', '#AFC9F7'); webTag.position.set(0, 5.3, 0); webGroup.add(webTag);
+const dbWebLink = new THREE.Line(new THREE.BufferGeometry().setFromPoints([DB_MID, WEB_OFF.clone().add(new THREE.Vector3(-5.4, -1.5, 3.1))]),
+  new THREE.LineDashedMaterial({ color: 0x4a5d75, dashSize: .6, gapSize: .5, fog: false }));
+dbWebLink.computeLineDistances(); backend.add(dbWebLink);
+
+const hist = new Array(24).fill(0);       // zápisy po 2,5 s za poslednú minútu
+let webCount = 0, webDirty = true, lastDraw = -1, bucketTimer = 2.5;
+function drawWeb(now) {
+  const g = webCanvas.getContext('2d'), W = 1024, H = 640;
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = '#0b1016'; g.beginPath(); g.roundRect(4, 4, W - 8, H - 8, 30); g.fill();
+  g.strokeStyle = '#4C8DF6'; g.lineWidth = 5; g.stroke();
+  g.fillStyle = '#161d25'; g.beginPath(); g.roundRect(6, 6, W - 12, 66, [28, 28, 0, 0]); g.fill();
+  ['#E5484D', '#F4A340', '#5FD39A'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(44 + i * 30, 39, 9, 0, 7); g.fill(); });
+  g.fillStyle = '#0b1016'; g.beginPath(); g.roundRect(150, 18, 560, 42, 21); g.fill();
+  g.fillStyle = '#5FD39A'; g.fillRect(172, 38, 16, 13); g.strokeStyle = '#5FD39A'; g.lineWidth = 3;
+  g.beginPath(); g.arc(180, 38, 6, Math.PI, 0); g.stroke();
+  g.fillStyle = '#C2CAD3'; g.font = '400 22px "Overpass Mono", monospace'; g.textBaseline = 'middle'; g.fillText('https://dashboard/live', 200, 40);
+  g.fillStyle = '#E9EEF2'; g.font = '800 40px Overpass, sans-serif'; g.textBaseline = 'alphabetic'; g.fillText('Live toll data', 40, 126);
+  const perMin = hist.reduce((a, b) => a + b, 0);
+  [['RECORDS', String(webCount), '#E9EEF2'], ['PER MIN', String(perMin), '#F4A340'], ['STATUS', 'OK', '#5FD39A']].forEach(([k, v, c], i) => {
+    const x = 40 + i * 320;
+    g.fillStyle = '#161d25'; g.beginPath(); g.roundRect(x, 148, 296, 112, 18); g.fill();
+    g.fillStyle = '#8994A3'; g.font = '600 20px "Overpass Mono", monospace'; g.fillText(k, x + 22, 184);
+    g.fillStyle = c; g.font = '800 52px Overpass, sans-serif'; g.fillText(v, x + 22, 240);
+  });
+  const x0 = 40, y0 = 588, cw = 944, ch = 270, max = Math.max(4, ...hist), bw = cw / hist.length;
+  g.strokeStyle = '#26303B'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + cw, y0); g.stroke();
+  hist.forEach((n, i) => {
+    const h = n / max * (ch - 20);
+    g.fillStyle = i === hist.length - 1 ? '#F4A340' : '#4C8DF6';
+    g.beginPath(); g.roundRect(x0 + i * bw + 5, y0 - h, bw - 10, Math.max(h, 2), [6, 6, 0, 0]); g.fill();
+  });
+  g.fillStyle = '#8994A3'; g.font = '400 18px "Overpass Mono", monospace'; g.fillText('records / 2.5 s · last 60 s', x0, 316);
+  webTex.needsUpdate = true; webDirty = false; lastDraw = now;
+}
+drawWeb(0);
+let secFlash = 0, dbFlash = 0;
+
+// Dátové pakety: modré guľky = otvorené dáta (auto / brána → šifrovanie), zelené kocky = zašifrované (tunel → DB),
+// jantárové guľky = dáta z DB na web
 const packets = [];
-const pktGeo = new THREE.SphereGeometry(.2, 10, 8);
-for (let i = 0; i < 90; i++) {
+const pktGeo = new THREE.SphereGeometry(.2, 10, 8), encGeo = new THREE.BoxGeometry(.34, .34, .34);
+for (let i = 0; i < 120; i++) {
   const mesh = new THREE.Mesh(pktGeo, new THREE.MeshBasicMaterial({ fog: false }));
   mesh.visible = false; scene.add(mesh);
-  packets.push({ mesh, a: new THREE.Vector3(), t: 1, dur: 1, target: 'py' });
+  packets.push({ mesh, a: new THREE.Vector3(), t: 1, dur: 1, target: 'sec' });
 }
-const C_RAW = new THREE.Color(1.1, 2.0, 4.2), C_DB = new THREE.Color(4.2, 2.4, .8);
+const C_RAW = new THREE.Color(1.1, 2.0, 4.2), C_WEB = new THREE.Color(4.2, 2.4, .8);
+const TARGET = { sec: SEC_OFF, db: DB_MID, web: WEB_OFF }, LIFT = { sec: 9, db: TUNNEL_LIFT, web: 2 }, DUR = { sec: 1.8, db: 1.1, web: 1.2 };
 let pktIdx = 0, passes = 0, writes = 0;
 function send(from, target) {
   const pk = packets[pktIdx++ % packets.length];
   pk.a.copy(from); pk.target = target; pk.t = 0;
-  pk.dur = target === 'py' ? 1.5 + Math.random() * .6 : .9;
-  pk.mesh.material.color.copy(target === 'py' ? C_RAW : C_DB);
+  pk.dur = DUR[target] * (target === 'sec' ? .85 + Math.random() * .35 : 1);
+  pk.mesh.geometry = target === 'db' ? encGeo : pktGeo;
+  pk.mesh.material.color.copy(target === 'sec' ? C_RAW : target === 'db' ? GREEN : C_WEB);
   pk.mesh.visible = true;
 }
-const targetPos = (target, out) => out.copy(target === 'py' ? PY_OFF : DB_OFF).add(backend.position);
+const targetPos = (target, out) => out.copy(TARGET[target]).add(backend.position);
 
 // GPS lúče: satelit zameria auto, pod autom sa rozbehne kruh a palubná jednotka pošle polohu
 const BEAM = new THREE.Color(.8, 1.6, 3.2);
@@ -1134,7 +1202,7 @@ function frame() {
     v.g.position.z += (v.away ? -1 : 1) * v.speed * dt;
     const z = v.g.position.z;
     if (v.away) {
-      for (const gt of gantries) if (prev > gt.z && z <= gt.z) { gt.flash = 1; send(vTmp.set(v.lane, 6.6, gt.z), 'py'); hudPass.textContent = ++passes; }
+      for (const gt of gantries) if (prev > gt.z && z <= gt.z) { gt.flash = 1; send(vTmp.set(v.lane, 6.6, gt.z), 'sec'); hudPass.textContent = ++passes; }
       if (z < cz - 420) v.g.position.z = cz + 25 + Math.random() * 30;
     } else if (z > cz + 25) v.g.position.z = cz - 380 - Math.random() * 60;
   }
@@ -1162,7 +1230,7 @@ function frame() {
       b.ring.position.set(vTmp.x, .06, vTmp.z);
       b.ring.scale.setScalar(1 + (1 - b.life) * 1.6);
       b.ring.material.opacity = Math.max(0, b.life) * .9;
-      if (!b.sent && b.life < .55) { b.sent = true; send(vTmp, 'py'); }
+      if (!b.sent && b.life < .55) { b.sent = true; send(vTmp, 'sec'); }
       if (b.life <= 0) b.line.visible = b.ring.visible = false;
     }
     // pakety po oblúku
@@ -1170,20 +1238,25 @@ function frame() {
       if (pk.t >= 1) continue;
       pk.t = Math.min(1, pk.t + dt / pk.dur);
       targetPos(pk.target, pB);
-      pC.addVectors(pk.a, pB).multiplyScalar(.5); pC.y += pk.target === 'py' ? 9 : 3;
+      pC.addVectors(pk.a, pB).multiplyScalar(.5); pC.y += LIFT[pk.target];
+      if (pk.target === 'db') { pk.mesh.rotation.x += dt * 5; pk.mesh.rotation.y += dt * 4; }
       const u = pk.t, iu = 1 - u;
       pk.mesh.position.set(0, 0, 0).addScaledVector(pk.a, iu * iu).addScaledVector(pC, 2 * iu * u).addScaledVector(pB, u * u);
       if (pk.t >= 1) {
         pk.mesh.visible = false;
-        if (pk.target === 'py') { pyFlash = 1; send(pB, 'db'); }          // Python záznam spracuje a zapíše
-        else { dbFlash = 1; hudDb.textContent = ++writes; }
+        if (pk.target === 'sec') { secFlash = 1; send(pB, 'db'); }        // zašifruje a pošle tunelom
+        else if (pk.target === 'db') { dbFlash = 1; hudDb.textContent = ++writes; send(pB, 'web'); }  // zápis → zobrazenie
+        else { webCount++; hist[hist.length - 1]++; webDirty = true; }
       }
     }
   }
-  pyFlash = Math.max(0, pyFlash - dt * 2.2); dbFlash = Math.max(0, dbFlash - dt * 2);
-  pyCore.rotation.y += dt * .8; pyCore.rotation.x += dt * .3;
-  pyCore.scale.setScalar(1 + pyFlash * .45);
-  pyEdgeMat.color.setRGB(.6 + pyFlash * 2, 1.1 + pyFlash * 2, 2.4 + pyFlash * 2);
+  secFlash = Math.max(0, secFlash - dt * 2.2); dbFlash = Math.max(0, dbFlash - dt * 2);
+  secGroup.rotation.y = Math.sin(st * .5) * .7;
+  shield.rotation.y += REDUCED ? 0 : dt * .25; shield.rotation.x += REDUCED ? 0 : dt * .1;
+  shieldMat.opacity = .22 + secFlash * .3;
+  lockMat.emissive.setRGB(.14 + secFlash * .25, .32 + secFlash * .8, .22 + secFlash * .45);
+  if (!REDUCED) { bucketTimer -= dt; if (bucketTimer <= 0) { bucketTimer = 2.5; hist.shift(); hist.push(0); webDirty = true; } }
+  if (webDirty && t - lastDraw > .15) drawWeb(t);
   ringMat.color.setRGB(.45 + dbFlash * 3.8, .8 + dbFlash * 1.6, 1.9 - dbFlash * 1.2);
   hudKm.textContent = Math.max(0, (gantryZ[0] + CAM_BACK - cz) / 100).toFixed(1);
   composer ? composer.render() : renderer.render(scene, camera);
