@@ -6,7 +6,7 @@
 <title>Miloš Lipničan — Application Operations &amp; AI Automation (Python)</title>
 <meta name="description" content="Ing. Miloš Lipničan — Application Operations &amp; AI Automation. 7+ years running the Slovak electronic toll system at SkyToll; Python operations tools, monitoring, Oracle, FastAPI, cloud &amp; AI integration. Projects, CV &amp; reference (SK / EN / DE).">
 <meta name="author" content="Ing. Miloš Lipničan">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#0a0e13">
 <link rel="canonical" href="https://lipnicanmilos.github.io/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -63,594 +63,348 @@
   ]
 }
 </script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Portfólio V3 — „kariéra ako diaľnica“. Každý úsek stránky je mýtna brána v 3D scéne.
+   Tokeny: zelená len na tabuliach, jantár = sodíkové lampy, modrá = dáta z brán. */
 :root{
---bg:#0d1117; --bg-soft:#161b22; --bg-card:#161b22;
---border:#21262d; --border-hover:#30363d;
---text:#e6edf3; --text-dim:#8b949e; --text-faint:#6e7681;
---accent:#4B8BBE; --accent-soft:#4B8BBE33; --accent-2:#FFD43B; --accent-deep:#306998;
---py-blue:#4B8BBE; --py-yellow:#FFD43B;
---radius:12px; --maxw:880px;
+  --asphalt:#0F1419; --asphalt-2:#161D25; --line:#26303B;
+  --sign:#0E6B45; --sodium:#F4A340; --data:#4C8DF6;
+  --text:#E9EEF2; --soft:#C2CAD3; --muted:#8994A3;
+  --display:'Overpass',system-ui,sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'Overpass Mono',ui-monospace,monospace;
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
-.bg-fx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18;}
-.blob.b1{width:420px;height:420px;background:#4B8BBE;top:-120px;right:-80px;}
-.blob.b2{width:380px;height:380px;background:#FFD43B;bottom:10%;left:-120px;opacity:.07;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Pozadie bez WebGL / kým sa scéna nenačíta: noc so žiarou mesta */
+body{color:var(--text);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 55% at 70% 100%,#3a2a14 0%,transparent 60%),linear-gradient(#0a0e13,#0F1419) fixed}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--sodium);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--sodium);color:#1A1206;padding:10px 14px;border-radius:6px;font:600 14px/1 var(--display);text-decoration:none}
+.skip:focus{top:12px}
 
-.gear-bg{position:absolute;opacity:.06;pointer-events:none;}
-.gear-bg--1{width:340px;height:340px;top:8%;right:-60px;}
-.gear-bg--2{width:240px;height:240px;bottom:6%;left:-40px;}
-.gear-rot--1{animation:gear-spin 24s linear infinite;}
-.gear-rot--2{animation:gear-spin 18s linear infinite reverse;}
-@keyframes gear-spin{to{transform:rotate(360deg);}}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(13,17,23,.7);border-bottom:1px solid var(--border);}
-.nav{display:flex;align-items:center;justify-content:space-between;height:60px;}
-.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;}
-.brand .dot{color:var(--accent);}
-.nav-right{display:flex;align-items:center;gap:18px;}
-.nav-links{display:flex;gap:20px;}
-.nav-links a{color:var(--text-dim);text-decoration:none;font-size:14px;transition:color .2s;}
-.nav-links a:hover{color:var(--text);}
-.lang{display:inline-flex;border:1px solid var(--border-hover);border-radius:8px;overflow:hidden;}
-.lang button{border:none;background:transparent;color:var(--text-dim);padding:5px 11px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:inherit;}
-.lang button.on{background:var(--accent-deep);color:#fff;}
-.hero{padding:90px 0 70px;}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:18px;letter-spacing:.02em;}
-.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,54px);font-weight:700;line-height:1.08;letter-spacing:-.03em;margin-bottom:18px;}
-.hero h1 .grad{background:linear-gradient(120deg,#4B8BBE,#FFD43B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.subline{color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:clamp(14px,2.2vw,18px);min-height:1.6em;margin-bottom:22px;}
-.subline .cursor{display:inline-block;width:9px;background:var(--accent);margin-left:2px;animation:blink 1s steps(1) infinite;}
-@keyframes blink{50%{opacity:0;}}
-.hero p.lead{color:var(--text-dim);font-size:17px;max-width:620px;margin-bottom:30px;}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:500;padding:11px 20px;border-radius:10px;transition:all .2s;cursor:pointer;font-family:inherit;}
-.btn.primary{background:var(--accent-deep);color:#fff;}
-.btn.primary:hover{background:#3776AB;transform:translateY(-2px);}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border-hover);}
-.btn.ghost:hover{border-color:var(--text-dim);transform:translateY(-2px);}
+/* Hlavička: navigácia ako výjazdy z diaľnice (čísla = skutočné čísla brán) */
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:18px;padding:14px clamp(14px,4vw,40px);
+  background:linear-gradient(rgba(10,14,19,.9),rgba(10,14,19,0))}
+.mark{font:800 18px/1 var(--display);letter-spacing:.02em;text-decoration:none;padding-top:3px}
+.mark span{color:var(--sodium)}
+.exits{display:flex;gap:4px;margin-left:auto;list-style:none}
+.exits a{display:flex;align-items:center;gap:8px;padding:7px 10px 6px;border-radius:6px;text-decoration:none;font:600 13px/1 var(--display);color:var(--muted);transition:color .2s,background .2s}
+.exits a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.exits a.on{color:#fff;background:var(--sign)}
+.exits b{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:3px;background:#fff;color:var(--sign);font:800 11px/1 var(--display);padding-top:2px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(15,20,25,.6)}
+.lang button{border:0;background:transparent;color:var(--muted);padding:7px 10px 5px;font:600 12px/1 var(--display);cursor:pointer}
+.lang button:hover{color:var(--text)}
+.lang button.on{background:var(--sign);color:#fff}
+.cv{font:600 13px/1 var(--display);text-decoration:none;padding:8px 12px 6px;border:1px solid var(--line);border-radius:6px;background:rgba(15,20,25,.6);white-space:nowrap}
+.cv:hover{border-color:var(--sodium)}
 
-.scroll-prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#4B8BBE,#FFD43B);box-shadow:0 0 8px #4B8BBEaa;transition:width .08s linear;}
+/* Úseky */
+main{position:relative;z-index:2}
+.stop{min-height:100vh;padding:18vh clamp(14px,6vw,96px) 16vh;display:flex;align-items:flex-start;scroll-margin-top:0}
+.panel{width:min(580px,100%);background:rgba(12,16,21,.8);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:28px 30px 30px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel.wide{width:min(680px,100%)}
 
-.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--accent-deep);color:#fff;padding:10px 18px;border-radius:0 0 10px 0;font-size:14px;font-weight:500;text-decoration:none;}
-.skip-link:focus{left:0;}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+/* Podpis: nadpisy sú diaľničné smerové tabule — rovnaké ako tabule na bránach v 3D */
+.sign{display:flex;align-items:center;gap:14px;background:var(--sign);color:#fff;border-radius:10px;padding:14px 20px 12px;margin:-2px 0 22px;
+  box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #fff}
+.sign .exit{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:5px;background:#fff;color:var(--sign);font:800 18px/1 var(--display);padding-top:3px}
+.sign h2,.sign .st{font:800 clamp(23px,3vw,31px)/1.05 var(--display);letter-spacing:.005em}
+.sign small{display:block;font:600 13px/1.3 var(--display);opacity:.86;margin-top:4px}
+.sign .arrow{margin-left:auto;font:800 26px/1 var(--display)}
+.sign-hero{margin-bottom:20px}
+.sign-hero .st{font-size:clamp(19px,2.4vw,23px)}
 
-.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px;}
-.stat{flex:1;min-width:140px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;position:relative;overflow:hidden;transition:border-color .25s ease,transform .25s ease;}
-.stat:hover{border-color:var(--accent);transform:translateY(-3px);}
-.stat::before{content:"";position:absolute;inset:0;background:radial-gradient(120px circle at var(--mx,50%) var(--my,0%),rgba(75,139,190,.12),transparent 70%);opacity:0;transition:opacity .3s ease;pointer-events:none;}
-.stat:hover::before{opacity:1;}
-.stat .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em;background:linear-gradient(120deg,#4B8BBE,#FFD43B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;}
-.stat .lbl{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text-dim);margin-top:4px;letter-spacing:.02em;}
-@media(max-width:600px){.stats{gap:10px;}.stat{min-width:calc(50% - 5px);padding:13px 16px;}.stat .num{font-size:24px;}}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sodium);margin-bottom:16px}
+h1{font:800 clamp(42px,6vw,66px)/.98 var(--display);letter-spacing:-.01em;margin-bottom:18px}
+.lead{color:#CDD4DB;font-size:17px;margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--display);text-decoration:none;padding:12px 16px 10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--muted)}
+.btn.go{background:var(--sodium);border-color:var(--sodium);color:#1A1206}
+.btn.go:hover{background:#FFB65C}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font:400 13px/1.4 var(--mono);color:var(--muted)}
+.stats b{font:800 20px/1 var(--display);color:var(--text);margin-right:6px}
 
-.pipeline{max-width:640px;margin:34px 0 0;}
-.flow{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding:0 4px;perspective:700px;}
-.flow-track{position:absolute;top:22px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,#4B8BBE,#FFD43B);opacity:.35;background-size:200% 100%;animation:track-flow 3s linear infinite;}
-@keyframes track-flow{to{background-position:-200% 0;}}
-.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:60px;z-index:2;transform-style:preserve-3d;}
-.node-box{width:46px;height:46px;border-radius:11px;background:#161b22;border:2px solid var(--c);display:flex;align-items:center;justify-content:center;transition:box-shadow .25s ease,transform .25s ease;transform-style:preserve-3d;will-change:transform;}
-.node-box svg{width:26px;height:26px;}
-#nUser .node-box{animation:float3d 4s ease-in-out infinite;}
-#nPy .node-box{animation:float3d 4s ease-in-out infinite;animation-delay:.5s;}
-#nDb .node-box{animation:float3d 4s ease-in-out infinite;animation-delay:1s;}
-#nAi .node-box{animation:float3d 4s ease-in-out infinite;animation-delay:1.5s;}
-#nCloud .node-box{animation:float3d 4s ease-in-out infinite;animation-delay:2s;}
-@keyframes float3d{
-  0%,100%{transform:translateY(0) rotateX(0deg) rotateY(0deg);}
-  25%{transform:translateY(-5px) rotateX(12deg) rotateY(-10deg);}
-  50%{transform:translateY(0) rotateX(0deg) rotateY(0deg);}
-  75%{transform:translateY(-5px) rotateX(-12deg) rotateY(10deg);}
+/* Ponuka */
+.offer{list-style:none;display:grid;gap:14px}
+.offer li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.offer li:last-child{border:0;padding-bottom:0}
+.offer .dot{width:10px;height:10px;border-radius:50%;background:var(--data);margin-top:8px;box-shadow:0 0 12px var(--data)}
+.offer h3{font:800 17px/1.3 var(--display)}
+.offer p{grid-column:2;color:var(--soft);font-size:15px}
+.proof{grid-column:2;font:400 12px/1.4 var(--mono);color:var(--muted)}
+
+/* Projekty */
+.feat{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px;background:var(--asphalt-2)}
+.feat img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#0d1117}
+.feat .in{padding:16px 18px 18px}
+.badge{font:600 11px/1.3 var(--mono);letter-spacing:.1em;color:var(--sodium);margin-bottom:8px}
+.feat h3{font:800 23px/1.1 var(--display);margin-bottom:6px}
+.feat .fl{font-size:15px;color:var(--soft);margin-bottom:10px}
+.feat .note{font:400 12px/1.4 var(--mono);color:var(--muted);margin:-4px 0 10px}
+.feat ul{padding-left:18px;color:var(--soft);font-size:14.5px;margin-bottom:12px}
+.feat li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:400 12px/1 var(--mono);padding:6px 8px 5px;border-radius:4px;background:rgba(76,141,246,.1);color:#AFC9F7;border:1px solid rgba(76,141,246,.22)}
+.sub-head{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:26px 0 4px}
+.sub-note{font-size:14px;color:var(--muted);margin-bottom:6px}
+.plist{list-style:none}
+.plist>li{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.plist>li:first-child{border-top:0}
+.plist img{width:132px;aspect-ratio:2/1;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:#0d1117}
+.plist .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:6px;background:var(--asphalt-2);border:1px solid var(--line);font-size:20px;color:var(--sodium)}
+.plist.compact>li{grid-template-columns:44px 1fr}
+.plist h4{font:800 17px/1.25 var(--display)}
+.plist .stack{font:400 12px/1.45 var(--mono);color:var(--muted);margin:3px 0 6px}
+.plist p{font-size:14.5px;color:var(--soft)}
+.links{display:flex;gap:14px;margin-top:8px}
+.links a{font:600 13px/1 var(--display);color:var(--sodium);text-decoration:none}
+.links a:hover{text-decoration:underline}
+
+/* Prax: kariéra ako kilometrovníky (rok nástupu na pozíciu) */
+.road{list-style:none;position:relative;padding-left:76px}
+.road::before{content:"";position:absolute;left:30px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--muted) 0 10px,transparent 10px 20px)}
+.road>li{position:relative;margin-bottom:24px}
+.road>li:last-child{margin-bottom:0}
+.post{position:absolute;left:-76px;top:0;width:60px;text-align:center;background:#fff;color:#111;border-radius:3px;padding:6px 0 3px;font:800 13px/1 var(--display)}
+.post::after{content:"";display:block;height:4px;margin-top:5px;background:var(--sodium)}
+.road h3{font:800 17px/1.3 var(--display)}
+.road .when{font:400 12px/1.4 var(--mono);color:var(--muted);margin:3px 0 6px}
+.road ul{padding-left:18px;color:var(--soft);font-size:14.5px}
+.road ul li{margin-bottom:3px}
+blockquote{margin-top:26px;padding:16px 18px;border-left:3px solid var(--sodium);background:rgba(244,163,64,.06);border-radius:0 6px 6px 0}
+blockquote p{font-style:italic;color:#D9DFE5;font-size:15px}
+blockquote footer{font:400 12px/1.6 var(--mono);color:var(--muted);margin-top:10px}
+blockquote footer a{color:var(--sodium)}
+
+/* Technológie */
+.skills{display:grid;gap:18px}
+.skills h3{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+
+/* Vzdelanie */
+.edu{display:grid;gap:12px;margin-bottom:6px}
+.edu>div{padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--asphalt-2)}
+.edu h3{font:800 16px/1.3 var(--display)}
+.edu .meta{font:400 12px/1.4 var(--mono);color:var(--muted);margin:3px 0 4px}
+.edu p{font-size:14.5px;color:var(--soft)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:14px;padding:8px 12px 7px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.02)}
+
+/* Kontakt */
+.contact{display:grid;gap:10px}
+.contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font:600 16px/1.2 var(--display);word-break:break-all}
+.contact a:hover{border-color:var(--sodium)}
+.contact a span{font:400 12px/1 var(--mono);color:var(--muted);word-break:normal}
+.end{font:400 12px/1.7 var(--mono);color:var(--muted);margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* Telemetria — ako prevádzkový monitoring; ukazuje skutočný stav scény */
+.hud{position:fixed;left:clamp(14px,4vw,40px);bottom:16px;z-index:5;display:flex;font:400 12px/1 var(--mono);color:var(--muted);
+  background:rgba(10,14,19,.78);border:1px solid var(--line);border-radius:6px;overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud span{padding:9px 12px 7px;border-right:1px solid var(--line);white-space:nowrap}
+.hud span:last-child{border:0}
+.hud b{color:var(--text);font-weight:600}
+.hud .ok b{color:#5FD39A}
+.hud .ok i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5FD39A;margin-right:6px;vertical-align:1px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+body.no-webgl .hud{display:none}
+@media (prefers-reduced-motion:reduce){.hud .ok i{animation:none}}
+
+@media (max-width:1180px){.exits{display:none}.lang{margin-left:auto}}
+@media (max-width:640px){
+  .top{gap:10px}
+  .cv .lbl{display:none}
+  .stop{padding:13vh 12px 12vh}
+  .panel{padding:22px 16px 24px;background:rgba(12,16,21,.88)}
+  .sign{padding:12px 14px 10px;gap:10px}
+  .plist>li{grid-template-columns:1fr}
+  .plist img{width:100%}
+  .hud .opt{display:none}
 }
-.node-py{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#FFD43B;}
-.node-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:#6e7681;letter-spacing:.04em;text-align:center;white-space:nowrap;transition:color .25s ease;}
-.node.lit .node-box{box-shadow:0 0 22px var(--c),0 0 6px var(--c) inset;transform:translateY(-6px) scale(1.18) rotateX(0deg) rotateY(0deg);border-color:var(--c);animation:none;}
-.node.lit .node-lbl{color:var(--c);}
-.node:hover .node-box{transform:translateY(-4px) scale(1.12) rotateX(8deg);box-shadow:0 12px 24px -8px var(--c),0 0 18px var(--c);animation-play-state:paused;}
-.node-ai .node-box{box-shadow:0 0 6px #FFD43B;}
-.node-ai.lit .node-box{box-shadow:0 0 26px #FFD43B,0 0 8px #FFD43B inset;}
-@keyframes ai-pulse{0%,100%{box-shadow:0 0 2px #FFD43B;}50%{box-shadow:0 0 14px #FFD43B;}}
-.node-py{animation:py-bounce 1.6s ease-in-out infinite;display:inline-block;}
-@keyframes py-bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
-
-.pkt{position:absolute;top:18px;left:6%;width:11px;height:11px;border-radius:3px;background:#FFD43B;z-index:3;box-shadow:0 0 8px #FFD43B;}
-.pkt-a{animation:pkt-fwd 5s linear infinite;}
-.pkt-b{background:#4B8BBE;box-shadow:0 0 8px #4B8BBE;animation:pkt-fwd 5s linear infinite;animation-delay:1.6s;}
-.pkt-c{animation:pkt-fwd 5s linear infinite;animation-delay:3.3s;}
-.pkt-res{top:30px;width:9px;height:9px;border-radius:50%;background:#4B8BBE;box-shadow:0 0 7px #4B8BBE;}
-.res-a{animation:pkt-back 5s linear infinite;animation-delay:2.5s;}
-.res-b{background:#FFD43B;box-shadow:0 0 7px #FFD43B;animation:pkt-back 5s linear infinite;animation-delay:4s;}
-@keyframes pkt-fwd{
-  0%{left:6%;opacity:0;}
-  8%{opacity:1;}
-  92%{opacity:1;}
-  100%{left:94%;opacity:0;}
-}
-@keyframes pkt-back{
-  0%{left:94%;opacity:0;}
-  8%{opacity:1;}
-  92%{opacity:1;}
-  100%{left:6%;opacity:0;}
-}
-.comm-tag{position:absolute;top:-6px;left:6%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;color:#e6edf3;background:#161b22;border:1px solid #4B8BBE;border-radius:5px;padding:2px 7px;white-space:nowrap;z-index:4;animation:tag-move 5s linear infinite;}
-@keyframes tag-move{
-  0%{left:6%;opacity:0;}
-  10%{opacity:1;}
-  90%{opacity:1;}
-  100%{left:94%;opacity:0;}
-}
-@media(max-width:600px){
-  .node-lbl{font-size:7.5px;}
-  .node-box{width:40px;height:40px;}
-  .node{width:48px;}
-}
-
-section{padding:54px 0;}
-.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:30px;}
-.sec-head .rule{transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.22,1,.36,1) .15s;}
-.sec-head.in .rule{transform:scaleX(1);}
-.sec-head .sec-num{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1);}
-.sec-head.in .sec-num{opacity:1;transform:none;}
-.sec-head h2{opacity:0;transform:translateY(10px);transition:opacity .5s ease .1s,transform .5s cubic-bezier(.22,1,.36,1) .1s;}
-.sec-head.in h2{opacity:1;transform:none;}
-.sec-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);display:inline-flex;align-items:center;}
-.sec-gear{width:15px;height:15px;vertical-align:-2px;margin-right:5px;animation:gear-spin 9s linear infinite;}
-.sec-head h2{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.02em;}
-.sec-head .rule{flex:1;height:1px;background:var(--border);}
-.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
-.skill-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
-.skill-card h3{font-size:14px;font-weight:600;margin-bottom:14px;color:var(--text);display:flex;align-items:center;gap:8px;}
-.skill-card h3 .ic{color:var(--accent);font-size:17px;}
-.tags{display:flex;flex-wrap:wrap;gap:7px;}
-.tag{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:4px 10px;border-radius:7px;background:var(--bg-soft);border:1px solid var(--border);color:var(--text-dim);}
-.timeline{position:relative;padding-left:26px;}
-.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--border);}
-.tl-fill{position:absolute;left:6px;top:6px;width:2px;height:0;background:linear-gradient(180deg,#4B8BBE,#FFD43B);box-shadow:0 0 6px #4B8BBE88;border-radius:2px;pointer-events:none;}
-.tl-item{position:relative;margin-bottom:26px;}
-.tl-item::before{content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg);}
-/* scroll-draw režim (trieda tl-anim pridaná JS-om, bez JS/reduced-motion ostáva statika) */
-.tl-anim .tl-item::before{background:var(--border);transform:scale(.55);transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s ease,box-shadow .3s ease;}
-.tl-anim .tl-item.on::before{background:var(--accent);transform:scale(1);box-shadow:0 0 0 4px var(--bg),0 0 12px #4B8BBEaa;}
-.tl-item .role{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:500;}
-.tl-item .meta{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text-faint);margin:2px 0 8px;}
-.tl-item p{font-size:14.5px;color:var(--text-dim);}
-.tl-period{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:var(--accent);letter-spacing:.02em;}
-.tl-pts{list-style:none;}
-.tl-pts li{position:relative;padding-left:16px;font-size:14.5px;color:var(--text-dim);margin-bottom:3px;}
-.tl-pts li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:2px;background:var(--accent-2);}
-
-/* Čo viem ponúknuť */
-.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
-.offer-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:border-color .25s ease;}
-.offer-card::before{content:"";position:absolute;inset:0;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(75,139,190,.10),transparent 70%);opacity:0;transition:opacity .3s ease;pointer-events:none;}
-.offer-card:hover{border-color:var(--border-hover);}
-.offer-card:hover::before{opacity:1;}
-.offer-card .ic{font-size:20px;color:var(--accent);margin-bottom:10px;line-height:1;}
-.offer-card h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;font-weight:500;margin-bottom:6px;}
-.offer-card p{font-size:14px;color:var(--text-dim);flex:1;}
-.offer-card .proof{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent-2);margin-top:12px;}
-
-/* Vybraný projekt */
-.feat{background:var(--bg-card);border:1px solid var(--border-hover);border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px -30px rgba(75,139,190,.45);}
-.feat-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:1px solid var(--border);}
-.feat-media{display:flex;align-items:center;justify-content:center;padding:18px;border-right:1px solid var(--border);background:var(--bg-soft);}
-.feat-cover{width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;display:block;border-radius:8px;}
-.feat-head{padding:24px 26px;display:flex;flex-direction:column;justify-content:center;}
-.feat-badge{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent-2);letter-spacing:.04em;margin-bottom:8px;}
-.feat-head h3{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px;}
-.feat-head p{color:var(--text-dim);font-size:15px;margin-bottom:18px;}
-.feat-links{display:flex;gap:10px;flex-wrap:wrap;}
-.feat-links .btn{padding:9px 16px;font-size:13.5px;}
-.feat-links .btn.primary{animation:none;}
-.feat-body{padding:22px 26px 24px;}
-.feat-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-bottom:18px;}
-.feat-list li{position:relative;padding-left:18px;font-size:14.5px;color:var(--text-dim);}
-.feat-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent-2);font-size:13px;}
-.sub-head{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin:40px 0 16px;}
-@media(max-width:720px){
-  .feat-top{grid-template-columns:1fr;}
-  .feat-media{border-right:none;border-bottom:1px solid var(--border);padding:16px;}
-  .feat-list{grid-template-columns:1fr;}
-  .feat-head,.feat-body{padding-left:20px;padding-right:20px;}
-}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
-.proj{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:transform .22s,border-color .22s;}
-.proj:hover{transform:translateY(-4px);border-color:var(--accent);}
-.proj-cover{width:calc(100% + 44px);margin:-22px -22px 16px;aspect-ratio:2/1;object-fit:cover;display:block;border-radius:var(--radius) var(--radius) 0 0;border-bottom:1px solid var(--border);transform:translateY(var(--py,0px)) scale(1.12);will-change:transform;}
-.proj .pic{font-size:24px;color:var(--accent);margin-bottom:14px;transition:transform .5s ease;}
-.proj:hover .pic{transform:rotate(120deg);}
-.proj h3{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:500;margin-bottom:8px;}
-.proj .stack{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);margin-bottom:10px;}
-.proj p{font-size:14.5px;color:var(--text-dim);flex:1;margin-bottom:16px;}
-.proj-links{display:flex;gap:16px;}
-.proj-links a{font-size:13.5px;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color .2s;}
-.proj-links a:hover{color:var(--accent);}
-.proj-links a .ic{font-size:15px;}
-
-.early-proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
-.early-proj{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;opacity:.7;transition:opacity .25s ease,transform .25s ease;}
-.early-proj:hover{opacity:1;transform:translateY(-3px);}
-.early-proj .pic{font-size:17px;color:var(--text-faint);margin-bottom:8px;}
-.early-proj h3{font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:500;margin-bottom:4px;}
-.early-proj .stack{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);margin-bottom:8px;}
-.early-proj p{font-size:12.5px;color:var(--text-dim);flex:1;margin-bottom:10px;}
-.early-proj-links{display:flex;gap:12px;}
-.early-proj-links a{font-size:12px;color:var(--text-dim);text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:color .2s;}
-.early-proj-links a:hover{color:var(--accent);}
-.early-note{font-size:13px;color:var(--text-faint);margin-bottom:20px;max-width:560px;}
-
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.edu-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
-.edu-card h3{font-size:15px;font-weight:600;margin-bottom:4px;}
-.edu-card .meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);margin-bottom:6px;}
-.edu-card p{font-size:14px;color:var(--text-dim);}
-.cert-list{display:flex;flex-direction:column;gap:10px;}
-.cert{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14.5px;}
-.cert .ic{color:var(--accent-2);font-size:16px;}
-.contact-row{display:flex;flex-wrap:wrap;gap:12px;}
-.cbtn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--text);background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:11px 17px;font-size:14px;transition:all .2s;}
-.cbtn:hover{border-color:var(--accent);transform:translateY(-2px);}
-.cbtn .ic{font-size:18px;color:var(--accent);}
-footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--text-faint);font-size:13px;}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
-.reveal.in{opacity:1;transform:none;}
-@media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none;}
-  .subline .cursor{animation:none;}
-  html{scroll-behavior:auto;}
-  .gear-rot,.sec-gear{animation:none;}
-  .node-ai .node-box{animation:none;}
-  .node .node-box,.node-py,.flow-track{animation:none;}
-  .pkt,.comm-tag{animation:none;opacity:0;}
-  .proj:hover .pic{transform:none;}
-  .sec-head .rule,.sec-head .sec-num,.sec-head h2{opacity:1;transform:none;transition:none;}
-  .proj-cover{transform:none;}
-  .tl-fill{display:none;}
-}
-@media(max-width:600px){.nav-links{display:none;}.hero{padding:60px 0 50px;}.edu-grid{grid-template-columns:1fr;}}
-
-#particle-canvas{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0.25;}
-.brand{background:linear-gradient(135deg,var(--text) 0%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:filter 0.3s ease;}
-.brand:hover{filter:brightness(1.3) drop-shadow(0 0 8px var(--accent));}
-.proj{transition:transform 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease;position:relative;overflow:hidden;will-change:transform;}
-.proj:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 20px 40px -20px rgba(75,139,190,0.3);border-color:var(--accent);}
-/* 3D tilt + glare (JS nastavuje --rx/--ry/--mx/--my; fallback bez JS = pôvodný hover) */
-.proj.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) scale(1.02);transition:border-color 0.3s ease,box-shadow 0.3s ease;}
-.proj::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 65%);opacity:0;transition:opacity .3s ease;pointer-events:none;z-index:2;}
-.proj:hover::after{opacity:1;}
-.skill-card{position:relative;overflow:hidden;transition:border-color .25s ease;}
-.skill-card::before{content:"";position:absolute;inset:0;background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(75,139,190,.10),transparent 70%);opacity:0;transition:opacity .3s ease;pointer-events:none;}
-.skill-card:hover{border-color:var(--border-hover);}
-.skill-card:hover::before{opacity:1;}
-.proj .pic{transition:transform 0.6s cubic-bezier(0.34,1.56,0.64,1);}
-.proj:hover .pic{transform:rotate(120deg) scale(1.15);}
-.btn.primary{animation:cta-pulse 2.5s ease-in-out infinite;box-shadow:0 0 0 0 rgba(75,139,190,0.4);}
-@keyframes cta-pulse{0%{box-shadow:0 0 0 0 rgba(75,139,190,0.5);}70%{box-shadow:0 0 0 12px rgba(75,139,190,0);}100%{box-shadow:0 0 0 0 rgba(75,139,190,0);}}
-.blob{transition:transform 0.8s ease-out;}
-@media (prefers-reduced-motion:reduce){.blob{transition:none;}.btn.primary{animation:none;}}
-/* Dotykové zariadenia: tap nemá "hover", tak neaplikuj lepivé hover transformácie */
-@media (hover:none){
-  .btn.primary:hover,.btn.ghost:hover,.cbtn:hover{transform:none;}
-  .proj:hover{transform:none;box-shadow:none;border-color:var(--border);}
-  .proj:hover .pic{transform:none;}
-  .early-proj:hover{transform:none;}
-  .node:hover .node-box{transform:none;animation-play-state:running;}
-  .brand:hover{filter:none;}
-}
-
-/* Python + AI: REPL v hero, notebook čísla sekcií, druhý vybraný projekt */
-.subline .prompt{color:var(--py-yellow);}
-.sec-in{color:var(--text-faint);}
-.repl{max-width:620px;margin:0 0 30px;background:#0a0e14;border:1px solid var(--border-hover);border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px -30px rgba(75,139,190,.55);}
-.repl-bar{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid var(--border);background:var(--bg-soft);}
-.repl-bar span{width:10px;height:10px;border-radius:50%;background:var(--border-hover);}
-.repl-bar span:nth-child(1){background:var(--py-blue);}
-.repl-bar span:nth-child(2){background:var(--py-yellow);}
-.repl-bar em{font-style:normal;margin-left:8px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);}
-.repl pre{margin:0;padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.75;color:var(--text);overflow-x:auto;white-space:pre;}
-.repl .pr{color:var(--text-faint);}
-.repl .kw{color:var(--py-blue);font-weight:500;}
-.repl .st{color:var(--py-yellow);}
-@media(max-width:600px){.repl pre{font-size:11.5px;padding:14px;}}
-.feat + .feat{margin-top:22px;}
-.feat--ops{box-shadow:0 20px 50px -30px rgba(255,212,59,.28);}
-.feat--ops .feat-badge{color:var(--py-yellow);}
-.feat-note{font-family:'JetBrains Mono',monospace;font-size:12px!important;color:var(--text-faint)!important;margin:0!important;}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main" data-i18n="skip_link">Preskočiť na obsah</a>
-<canvas id="particle-canvas"></canvas>
-<div class="scroll-prog" id="scrollProg"></div>
-<div class="bg-fx">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <svg class="gear-bg gear-bg--1" viewBox="0 0 100 100" aria-hidden="true">
-    <g class="gear-rot gear-rot--1" style="transform-origin:50px 50px;">
-    <path d="M50 10l4 0 2 8a30 30 0 0 1 8 3l7-5 6 6-5 7a30 30 0 0 1 3 8l8 2 0 8-8 2a30 30 0 0 1-3 8l5 7-6 6-7-5a30 30 0 0 1-8 3l-2 8-8 0-2-8a30 30 0 0 1-8-3l-7 5-6-6 5-7a30 30 0 0 1-3-8l-8-2 0-8 8-2a30 30 0 0 1 3-8l-5-7 6-6 7 5a30 30 0 0 1 8-3z" fill="none" stroke="#4B8BBE" stroke-width="3"/>
-    <circle cx="50" cy="50" r="14" fill="none" stroke="#4B8BBE" stroke-width="3"/>
-    </g>
-  </svg>
-  <svg class="gear-bg gear-bg--2" viewBox="0 0 100 100" aria-hidden="true">
-    <g class="gear-rot gear-rot--2" style="transform-origin:50px 50px;">
-    <path d="M50 10l4 0 2 8a30 30 0 0 1 8 3l7-5 6 6-5 7a30 30 0 0 1 3 8l8 2 0 8-8 2a30 30 0 0 1-3 8l5 7-6 6-7-5a30 30 0 0 1-8 3l-2 8-8 0-2-8a30 30 0 0 1-8-3l-7 5-6-6 5-7a30 30 0 0 1-3-8l-8-2 0-8 8-2a30 30 0 0 1 3-8l-5-7 6-6 7 5a30 30 0 0 1 8-3z" fill="none" stroke="#FFD43B" stroke-width="3"/>
-    <circle cx="50" cy="50" r="14" fill="none" stroke="#FFD43B" stroke-width="3"/>
-    </g>
-  </svg>
-</div>
+<a class="skip" href="#main" data-i18n="skip_link">Preskočiť na obsah</a>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-<header>
-<div class="wrap nav">
-<div class="brand">ML<span class="dot">.</span></div>
-<div class="nav-right">
-<nav class="nav-links">
-<a href="#offer" data-i18n="nav_offer">Čo ponúkam</a>
-<a href="#projects" data-i18n="nav_projects">Projekty</a>
-<a href="#exp" data-i18n="nav_exp">Prax</a>
-<a href="#skills" data-i18n="nav_skills">Technológie</a>
-<a href="#contact" data-i18n="nav_contact">Kontakt</a>
-</nav>
-<div class="lang" role="group" aria-label="Jazyk / Language / Sprache">
-<button type="button" id="bt-sk" class="on" aria-pressed="true" aria-label="Slovenčina">SK</button>
-<button type="button" id="bt-en" aria-pressed="false" aria-label="English">EN</button>
-<button type="button" id="bt-de" aria-pressed="false" aria-label="Deutsch">DE</button>
-</div>
-</div>
-</div>
+<header class="top">
+  <a class="mark" href="#start" aria-label="Miloš Lipničan">M<span>L</span></a>
+  <nav aria-label="Menu"><ul class="exits" id="exits">
+    <li><a href="#offer"><b>1</b><span data-i18n="nav_offer">Čo ponúkam</span></a></li>
+    <li><a href="#projects"><b>2</b><span data-i18n="nav_projects">Projekty</span></a></li>
+    <li><a href="#exp"><b>3</b><span data-i18n="nav_exp">Prax</span></a></li>
+    <li><a href="#skills"><b>4</b><span data-i18n="nav_skills">Technológie</span></a></li>
+    <li><a href="#contact"><b>7</b><span data-i18n="nav_contact">Kontakt</span></a></li>
+  </ul></nav>
+  <div class="lang" role="group" aria-label="Jazyk / Language / Sprache">
+    <button type="button" id="bt-sk" aria-pressed="true" aria-label="Slovenčina">SK</button>
+    <button type="button" id="bt-en" aria-pressed="false" aria-label="English">EN</button>
+    <button type="button" id="bt-de" aria-pressed="false" aria-label="Deutsch">DE</button>
+  </div>
+  <a class="cv" id="cvLink" href="CV_Milos_Lipnican.pdf" download><span class="lbl" data-i18n="cta_cv">Stiahnuť CV</span> ↓</a>
 </header>
 
-<main class="wrap" id="main">
-<section class="hero">
-<div class="eyebrow reveal">📍 Bratislava, Slovensko</div>
-<h1 class="reveal">Ing. Miloš Lipničan<br><span class="grad" data-i18n="hero_grad">Application Operations &amp; AI Automation</span></h1>
-<div class="subline reveal"><span class="prompt" aria-hidden="true">&gt;&gt;&gt; </span><span data-i18n="hero_sub">Python · Prevádzka · Monitoring · Databázy · AI</span><span class="cursor">&nbsp;</span></div>
-<p class="lead reveal" data-i18n="hero_lead">Viac ako 7 rokov sa v SkyToll starám o prevádzku slovenského elektronického mýtneho systému — incidenty, logy, databázy a monitoring. Nástroje, ktoré na to denne používam, si stavám sám v Pythone: prevádzkový panel, monitoring, ranné health-checky a analýzu logov s pomocou AI. Popri tom vyvíjam vlastné AI produkty, ktoré bežia v produkcii.</p>
-<div class="repl reveal" aria-label="Python REPL">
-<div class="repl-bar"><span></span><span></span><span></span><em>python3 · milos.py</em></div>
-<pre><code><span class="pr">&gt;&gt;&gt;</span> <span class="kw">from</span> milos <span class="kw">import</span> profile
-<span class="pr">&gt;&gt;&gt;</span> profile.domain
-<span class="st">'electronic tolling · 24/7 production operations'</span>
-<span class="pr">&gt;&gt;&gt;</span> profile.stack
-[<span class="st">'Python'</span>, <span class="st">'Oracle'</span>, <span class="st">'FastAPI'</span>, <span class="st">'Django'</span>, <span class="st">'Zabbix'</span>, <span class="st">'LLM'</span>]
-<span class="pr">&gt;&gt;&gt;</span> profile.focus
-<span class="st">'AI automation for critical operations'</span></code></pre>
-</div>
-<div class="cta-row reveal">
-<a class="btn primary" href="#projects"><span data-i18n="cta_projects">Pozrieť projekty</span> →</a>
-<a class="btn ghost" id="cvLink" href="CV_Milos_Lipnican.pdf" download><span data-i18n="cta_cv">Stiahnuť CV</span> ↓</a>
-<a class="btn ghost" href="https://github.com/Lipnicanmilos" target="_blank" rel="noopener">GitHub</a>
-<a class="btn ghost" href="https://www.linkedin.com/in/miloš-lipničan-b112b517b" target="_blank" rel="noopener">LinkedIn</a>
-</div>
-<!-- Čísla sú v HTML finálne (čítačky bez JS a náhľady nesmú vidieť 0); JS ich len animuje. -->
-<div class="stats reveal" id="stats">
-  <div class="stat"><div class="num"><span class="count" data-target="7">7</span>+</div><div class="lbl" data-i18n="stat_years">rokov IT praxe</div></div>
-  <div class="stat"><div class="num"><span class="count" id="statProjects" data-target="11">11</span></div><div class="lbl" data-i18n="stat_projects">projektov</div></div>
-  <div class="stat"><div class="num"><span class="count" data-target="20">20</span>+</div><div class="lbl" data-i18n="stat_tech">technológií</div></div>
-</div>
-<div class="pipeline reveal" aria-hidden="true">
-  <div class="flow">
-    <div class="flow-track"></div>
-    <span class="pkt pkt-a"></span>
-    <span class="pkt pkt-b"></span>
-    <span class="pkt pkt-c"></span>
-    <span class="pkt pkt-res res-a"></span>
-    <span class="pkt pkt-res res-b"></span>
-    <span class="comm-tag" id="commTag">GET /data</span>
-
-    <div class="node" id="nUser" style="--c:#4B8BBE;">
-      <div class="node-box">
-        <svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="6" fill="none" stroke="#4B8BBE" stroke-width="2"/><path d="M9 31a11 9 0 0 1 22 0" fill="none" stroke="#4B8BBE" stroke-width="2"/></svg>
-      </div>
-      <span class="node-lbl">USER</span>
+<main id="main">
+<!-- Každý .stop = jedna brána v 3D scéne. Tabuľa brány: data-sign (pevný text) alebo data-sign-key + data-sub-key (kľúče v I18N), data-exit = číslo výjazdu. -->
+<section class="stop" id="start" data-sign="Bratislava" data-sub-key="hero_grad" data-exit="">
+  <div class="panel">
+    <div class="eyebrow" data-i18n="eyebrow">km 0 · Bratislava · prevádzka 24/7</div>
+    <h1>Ing. Miloš<br>Lipničan</h1>
+    <div class="sign sign-hero"><div><p class="st" data-i18n="hero_grad">Application Operations &amp; AI Automation</p><small data-i18n="hero_sub">Python · Prevádzka · Monitoring · Databázy · AI</small></div><span class="arrow" aria-hidden="true">↑</span></div>
+    <p class="lead" data-i18n="hero_lead">Viac ako 7 rokov sa v SkyToll starám o prevádzku slovenského elektronického mýtneho systému — incidenty, logy, databázy a monitoring. Nástroje, ktoré na to denne používam, si stavám sám v Pythone: prevádzkový panel, monitoring, ranné health-checky a analýzu logov s pomocou AI. Popri tom vyvíjam vlastné AI produkty, ktoré bežia v produkcii.</p>
+    <div class="btns">
+      <a class="btn go" href="#projects"><span data-i18n="cta_projects">Pozrieť projekty</span> →</a>
+      <a class="btn" href="https://github.com/Lipnicanmilos" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/miloš-lipničan-b112b517b" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="node" id="nPy" style="--c:#FFD43B;">
-      <div class="node-box"><span class="node-py">py</span></div>
-      <span class="node-lbl">APP · PYTHON</span>
-    </div>
-    <div class="node" id="nDb" style="--c:#4B8BBE;">
-      <div class="node-box">
-        <svg viewBox="0 0 40 40"><ellipse cx="20" cy="13" rx="11" ry="4" fill="none" stroke="#4B8BBE" stroke-width="2"/><path d="M9 13v14c0 2.2 5 4 11 4s11-1.8 11-4V13" fill="none" stroke="#4B8BBE" stroke-width="2"/><path d="M9 20c0 2.2 5 4 11 4s11-1.8 11-4" fill="none" stroke="#4B8BBE" stroke-width="2"/></svg>
-      </div>
-      <span class="node-lbl">DATABASE</span>
-    </div>
-    <div class="node node-ai" id="nAi" style="--c:#FFD43B;">
-      <div class="node-box">
-        <svg viewBox="0 0 40 40"><circle cx="13" cy="14" r="2.5" fill="#FFD43B"/><circle cx="27" cy="14" r="2.5" fill="#FFD43B"/><circle cx="20" cy="27" r="2.5" fill="#FFD43B"/><path d="M13 14 L27 14 L20 27 Z M13 14 L20 27" stroke="#FFD43B" stroke-width="1.5" fill="none"/></svg>
-      </div>
-      <span class="node-lbl">AI MODEL</span>
-    </div>
-    <div class="node" id="nCloud" style="--c:#4B8BBE;">
-      <div class="node-box">
-        <svg viewBox="0 0 40 40"><path d="M12 28a9 9 0 0 1 1-18 12 12 0 0 1 23 3 7 7 0 0 1-1 15z" fill="none" stroke="#4B8BBE" stroke-width="2"/></svg>
-      </div>
-      <span class="node-lbl">CLOUD</span>
+    <!-- Čísla sú v HTML finálne (čítačky bez JS a náhľady nesmú vidieť 0). -->
+    <div class="stats">
+      <span><b>7+</b><span data-i18n="stat_years">rokov IT praxe</span></span>
+      <span><b id="statProjects">11</b><span data-i18n="stat_projects">projektov</span></span>
+      <span><b>20+</b><span data-i18n="stat_tech">technológií</span></span>
     </div>
   </div>
-</div>
-</div>
 </section>
 
-<section id="offer">
-<div class="sec-head reveal"><span class="sec-num"><span class="sec-in">In&nbsp;[</span>01<span class="sec-in">]:</span></span><h2 data-i18n="sec_offer">Čo viem ponúknuť</h2><div class="rule"></div></div>
-<div class="offer-grid">
-<div class="offer-card reveal">
-<div class="ic">◎</div>
-<h3>Application Operations</h3>
-<p data-i18n="of_sup">Incident management v prevádzke s SLA, krízová komunikácia a RCA, analýza logov a databáz a monitoring rozhraní medzi systémami (Zabbix, Grafana).</p>
-<div class="proof" data-i18n="of_sup_p">→ 7+ rokov v SkyToll</div>
-</div>
-<div class="offer-card reveal">
-<div class="ic">⚙</div>
-<h3 data-i18n="of_auto_h">Python automatizácia</h3>
-<p data-i18n="of_auto">Automatizácia manuálnych procesov, vlastný prevádzkový panel, ranné health-checky e-mailom, plánované reporty v Exceli a PDF a integrácie s Jira, HPSM, SharePointom a serverami cez SSH.</p>
-<div class="proof">→ InfraDesk · Tracking Projects Pulse</div>
-</div>
-<div class="offer-card reveal">
-<div class="ic">▤</div>
-<h3 data-i18n="of_db_h">Databázy</h3>
-<p data-i18n="of_db">Oracle, PostgreSQL, SQL Server a SQLite — SQL a PL/SQL dotazy, reporting, analýza dát a návrh schém.</p>
-<div class="proof" data-i18n="of_db_p">→ denná prax v SkyToll · Lexinova</div>
-</div>
-<div class="offer-card reveal">
-<div class="ic">☁</div>
-<h3>Backend &amp; Cloud</h3>
-<p data-i18n="of_be">REST API vo FastAPI a Djangu, Docker, CI/CD cez GitHub Actions a nasadenie na Google Cloud Run aj AWS Lambda.</p>
-<div class="proof">→ Lexinova · MeteoDuo</div>
-</div>
-<div class="offer-card reveal">
-<div class="ic">✦</div>
-<h3 data-i18n="of_ai_h">AI &amp; LLM integrácia</h3>
-<p data-i18n="of_ai">Napojenie LLM (Gemini, Groq, Claude) s automatickým fallbackom, analýza prevádzkových logov s AI, lokálny prepis reči (Whisper), extrakcia dát z fotiek a videí a vektorové databázy.</p>
-<div class="proof">→ Lexinova · InfraDesk</div>
-</div>
-<div class="offer-card reveal">
-<div class="ic">▣</div>
-<h3>Web &amp; PWA</h3>
-<p data-i18n="of_web">Frontend v HTML, CSS, JavaScripte a Reacte; inštalovateľné PWA aplikácie s offline režimom.</p>
-<div class="proof">→ Kódolabky · MeteoDuo</div>
-</div>
-</div>
+<section class="stop" id="offer" data-sign-key="nav_offer" data-sub-key="offer_sub" data-exit="1">
+  <div class="panel">
+    <div class="sign"><span class="exit">1</span><div><h2 data-i18n="sec_offer">Čo viem ponúknuť</h2><small data-i18n="offer_sub">šesť oblastí, v ktorých pracujem denne</small></div></div>
+    <ul class="offer">
+      <li><span class="dot"></span><h3>Application Operations</h3><p data-i18n="of_sup">Incident management v prevádzke s SLA, krízová komunikácia a RCA, analýza logov a databáz a monitoring rozhraní medzi systémami (Zabbix, Grafana).</p><span class="proof" data-i18n="of_sup_p">→ 7+ rokov v SkyToll</span></li>
+      <li><span class="dot"></span><h3 data-i18n="of_auto_h">Python automatizácia</h3><p data-i18n="of_auto">Automatizácia manuálnych procesov, vlastný prevádzkový panel, ranné health-checky e-mailom, plánované reporty v Exceli a PDF a integrácie s Jira, HPSM, SharePointom a serverami cez SSH.</p><span class="proof">→ InfraDesk · Tracking Projects Pulse</span></li>
+      <li><span class="dot"></span><h3 data-i18n="of_db_h">Databázy</h3><p data-i18n="of_db">Oracle, PostgreSQL, SQL Server a SQLite — SQL a PL/SQL dotazy, reporting, analýza dát a návrh schém.</p><span class="proof" data-i18n="of_db_p">→ denná prax v SkyToll · Lexinova</span></li>
+      <li><span class="dot"></span><h3>Backend &amp; Cloud</h3><p data-i18n="of_be">REST API vo FastAPI a Djangu, Docker, CI/CD cez GitHub Actions a nasadenie na Google Cloud Run aj AWS Lambda.</p><span class="proof">→ Lexinova · MeteoDuo</span></li>
+      <li><span class="dot"></span><h3 data-i18n="of_ai_h">AI &amp; LLM integrácia</h3><p data-i18n="of_ai">Napojenie LLM (Gemini, Groq, Claude) s automatickým fallbackom, analýza prevádzkových logov s AI, lokálny prepis reči (Whisper), extrakcia dát z fotiek a videí a vektorové databázy.</p><span class="proof">→ Lexinova · InfraDesk</span></li>
+      <li><span class="dot"></span><h3>Web &amp; PWA</h3><p data-i18n="of_web">Frontend v HTML, CSS, JavaScripte a Reacte; inštalovateľné PWA aplikácie s offline režimom.</p><span class="proof">→ Kódolabky · MeteoDuo</span></li>
+    </ul>
+  </div>
 </section>
 
-<section id="projects">
-<div class="sec-head reveal"><span class="sec-num"><span class="sec-in">In&nbsp;[</span>02<span class="sec-in">]:</span></span><h2 data-i18n="sec_projects">Projekty</h2><div class="rule"></div></div>
-<!-- Vybraný projekt je statické HTML (čitateľné aj bez JS); ostatné projekty renderuje JS z poľa PROJECTS. -->
-<article class="feat reveal">
-<div class="feat-top">
-<div class="feat-media"><img class="feat-cover" src="assets/covers/lexinova.png" alt="Lexinova" loading="lazy"></div>
-<div class="feat-head">
-<div class="feat-badge" data-i18n="feat_badge">★ VYBRANÝ PROJEKT · V PRODUKCII</div>
-<h3>Lexinova</h3>
-<p data-i18n="feat_lead">AI aplikácia na učenie slovíčok s predplatným PLUS — môj hlavný projekt, od návrhu databázy až po platby a nasadenie.</p>
-<div class="feat-links">
-<a class="btn primary" href="https://lexinova.fun/" target="_blank" rel="noopener"><span data-i18n="feat_live">Otvoriť web</span> ↗</a>
-<a class="btn ghost" href="https://lexinova.fun/demo" target="_blank" rel="noopener" data-i18n="feat_demo">Demo bez registrácie</a>
-<a class="btn ghost" href="https://github.com/Lipnicanmilos/lexinova" target="_blank" rel="noopener">GitHub</a>
-</div>
-</div>
-</div>
-<div class="feat-body">
-<ul class="feat-list">
-<li data-i18n="feat_p1">AI vytvorí sadu slovíčok z témy, z fotky učebnice (vision OCR) aj z YouTube videa; pri výpadku providera automatický fallback Gemini → Groq → Claude.</li>
-<li data-i18n="feat_p2">Predplatné PLUS cez Paddle (webhooky) a triedy pre učiteľov, do ktorých sa žiaci pridajú kódom.</li>
-<li data-i18n="feat_p3">Asynchrónny backend vo FastAPI, PostgreSQL na Supabase, Google OAuth, rate limiting, CSP a GDPR export a zmazanie účtu.</li>
-<li data-i18n="feat_p4">581 automatizovaných testov, CI/CD z GitHubu do Google Cloud Run, PWA s offline režimom a Grafana dashboard biznis metrík.</li>
-</ul>
-<div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL / Supabase</span><span class="tag">Gemini · Groq · Claude API</span><span class="tag">Paddle</span><span class="tag">PWA</span><span class="tag">Docker</span><span class="tag">Google Cloud Run</span></div>
-</div>
-</article>
-<!-- InfraDesk: interný nástroj — bez odkazu na kód a bez skutočných snímok (cover je schematická ilustrácia). -->
-<article class="feat feat--ops reveal">
-<div class="feat-top">
-<div class="feat-media"><img class="feat-cover" src="assets/covers/infradesk.svg" alt="InfraDesk — schematic illustration" loading="lazy"></div>
-<div class="feat-head">
-<div class="feat-badge" data-i18n="idf_badge">◆ INTERNÝ NÁSTROJ · DENNE V PREVÁDZKE</div>
-<h3>InfraDesk</h3>
-<p data-i18n="idf_lead">Môj prevádzkový panel pre aplikačnú podporu mýtneho systému — všetko, čo pri incidente potrebujem, na jednom mieste.</p>
-<p class="feat-note" data-i18n="idf_note">Interný projekt — kód ani snímky obrazovky nie sú verejné.</p>
-</div>
-</div>
-<div class="feat-body">
-<ul class="feat-list">
-<li data-i18n="idf_p1">Incidenty a zmeny z HPSM a dvoch inštancií Jira (Cloud aj Server) v jednom prehľade s nastaviteľnými stĺpcami.</li>
-<li data-i18n="idf_p2">Kontroly a SQL skripty nad Oracle naprieč prostrediami a monitorovacie stránky rozhraní medzi systémami (Zabbix, záznamy v databáze) s exportom do Excelu.</li>
-<li data-i18n="idf_p3">Analýza logov s pomocou LLM a lokálny prepis reči (Whisper) — nahrávky neopúšťajú počítač.</li>
-<li data-i18n="idf_p4">VPN, RDP, sieťové zdieľania, SFTP a evidencia práce na jedno kliknutie; heslá v lokálnej databáze, nie v kóde. Vyvinuté s AI asistenciou (Claude Code).</li>
-</ul>
-<div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Oracle</span><span class="tag">Jira · HPSM API</span><span class="tag">Zabbix</span><span class="tag">Playwright</span><span class="tag">Whisper</span><span class="tag">LLM</span><span class="tag">Claude Code</span></div>
-</div>
-</article>
-<h3 class="sub-head reveal" data-i18n="more_projects">Ďalšie projekty</h3>
-<div class="proj-grid" id="proj-grid"></div>
-<h3 class="sub-head reveal" data-i18n="learning_projects">Cvičné projekty</h3>
-<p class="early-note reveal" data-i18n="learning_note">Menšie aplikácie, na ktorých som sa učil Flask, Django a prácu s databázou.</p>
-<div class="early-proj-grid" id="learning-grid"></div>
+<section class="stop" id="projects" data-sign-key="nav_projects" data-sub="Lexinova · InfraDesk · MeteoDuo" data-exit="2">
+  <div class="panel wide">
+    <div class="sign"><span class="exit">2</span><div><h2 data-i18n="sec_projects">Projekty</h2><small data-i18n="proj_sub">dva hlavné projekty a ďalšie</small></div></div>
+    <!-- Vybrané projekty sú statické HTML (čitateľné aj bez JS); ostatné renderuje JS z poľa PROJECTS. -->
+    <article class="feat">
+      <img src="assets/covers/lexinova.png" alt="Lexinova" loading="lazy" width="800" height="400">
+      <div class="in">
+        <div class="badge" data-i18n="feat_badge">★ VYBRANÝ PROJEKT · V PRODUKCII</div>
+        <h3>Lexinova</h3>
+        <p class="fl" data-i18n="feat_lead">AI aplikácia na učenie slovíčok s predplatným PLUS — môj hlavný projekt, od návrhu databázy až po platby a nasadenie.</p>
+        <ul>
+          <li data-i18n="feat_p1">AI vytvorí sadu slovíčok z témy, z fotky učebnice (vision OCR) aj z YouTube videa; pri výpadku providera automatický fallback Gemini → Groq → Claude.</li>
+          <li data-i18n="feat_p2">Predplatné PLUS cez Paddle (webhooky) a triedy pre učiteľov, do ktorých sa žiaci pridajú kódom.</li>
+          <li data-i18n="feat_p3">Asynchrónny backend vo FastAPI, PostgreSQL na Supabase, Google OAuth, rate limiting, CSP a GDPR export a zmazanie účtu.</li>
+          <li data-i18n="feat_p4">581 automatizovaných testov, CI/CD z GitHubu do Google Cloud Run, PWA s offline režimom a Grafana dashboard biznis metrík.</li>
+        </ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL / Supabase</span><span class="tag">Gemini · Groq · Claude API</span><span class="tag">Paddle</span><span class="tag">PWA</span><span class="tag">Docker</span><span class="tag">Google Cloud Run</span></div>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn go" href="https://lexinova.fun/" target="_blank" rel="noopener"><span data-i18n="feat_live">Otvoriť web</span> ↗</a>
+          <a class="btn" href="https://lexinova.fun/demo" target="_blank" rel="noopener" data-i18n="feat_demo">Demo bez registrácie</a>
+          <a class="btn" href="https://github.com/Lipnicanmilos/lexinova" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </article>
+    <!-- InfraDesk: interný nástroj — bez odkazu na kód a bez skutočných snímok (cover je schematická ilustrácia). -->
+    <article class="feat">
+      <img src="assets/covers/infradesk.svg" alt="InfraDesk — schematic illustration" loading="lazy" width="800" height="400">
+      <div class="in">
+        <div class="badge" data-i18n="idf_badge">◆ INTERNÝ NÁSTROJ · DENNE V PREVÁDZKE</div>
+        <h3>InfraDesk</h3>
+        <p class="fl" data-i18n="idf_lead">Môj prevádzkový panel pre aplikačnú podporu mýtneho systému — všetko, čo pri incidente potrebujem, na jednom mieste.</p>
+        <p class="note" data-i18n="idf_note">Interný projekt — kód ani snímky obrazovky nie sú verejné.</p>
+        <ul>
+          <li data-i18n="idf_p1">Incidenty a zmeny z HPSM a dvoch inštancií Jira (Cloud aj Server) v jednom prehľade s nastaviteľnými stĺpcami.</li>
+          <li data-i18n="idf_p2">Kontroly a SQL skripty nad Oracle naprieč prostrediami a monitorovacie stránky rozhraní medzi systémami (Zabbix, záznamy v databáze) s exportom do Excelu.</li>
+          <li data-i18n="idf_p3">Analýza logov s pomocou LLM a lokálny prepis reči (Whisper) — nahrávky neopúšťajú počítač.</li>
+          <li data-i18n="idf_p4">VPN, RDP, sieťové zdieľania, SFTP a evidencia práce na jedno kliknutie; heslá v lokálnej databáze, nie v kóde. Vyvinuté s AI asistenciou (Claude Code).</li>
+        </ul>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">Oracle</span><span class="tag">Jira · HPSM API</span><span class="tag">Zabbix</span><span class="tag">Playwright</span><span class="tag">Whisper</span><span class="tag">LLM</span><span class="tag">Claude Code</span></div>
+      </div>
+    </article>
+    <h3 class="sub-head" data-i18n="more_projects">Ďalšie projekty</h3>
+    <ul class="plist" id="proj-list"></ul>
+  </div>
 </section>
 
-<section id="exp">
-<div class="sec-head reveal"><span class="sec-num"><span class="sec-in">In&nbsp;[</span>03<span class="sec-in">]:</span></span><h2 data-i18n="sec_exp">Pracovné skúsenosti</h2><div class="rule"></div></div>
-<div class="timeline" id="timeline"></div>
-<blockquote class="reveal" style="background:var(--bg-card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:26px 0 0;">
-<p style="font-size:16px;color:var(--text);font-style:italic;line-height:1.7;margin-bottom:14px;" data-i18n="ref_quote">„Má silné analytické myslenie, developerské zručnosti a prirodzenú snahu posúvať sa dopredu a učiť sa nové technológie a jazyky. Samostatne dokázal vytvárať komplexné webové aplikácie zjednodušujúce manuálne procesy, analýzu aj riešenie prevádzkových problémov."</p>
-<footer style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-dim);">— Radoslav Kováč · <span data-i18n="ref_role">vedúci Tímu aplikačnej podpory, SkyToll</span> · <a href="Referencia_SkyToll.pdf" download style="color:var(--accent);text-decoration:none;" data-i18n="ref_pdf">celá referencia (PDF)</a></footer>
-</blockquote>
+<section class="stop" id="exp" data-sign-key="nav_exp" data-sub="SkyToll · 2018 →" data-exit="3">
+  <div class="panel wide">
+    <div class="sign"><span class="exit">3</span><div><h2 data-i18n="sec_exp">Pracovné skúsenosti</h2><small data-i18n="exp_sub">jedna firma, tri úrovne zodpovednosti</small></div></div>
+    <ol class="road" id="timeline"></ol>
+    <blockquote>
+      <p data-i18n="ref_quote">„Má silné analytické myslenie, developerské zručnosti a prirodzenú snahu posúvať sa dopredu a učiť sa nové technológie a jazyky. Samostatne dokázal vytvárať komplexné webové aplikácie zjednodušujúce manuálne procesy, analýzu aj riešenie prevádzkových problémov.“</p>
+      <footer>— Radoslav Kováč · <span data-i18n="ref_role">vedúci Tímu aplikačnej podpory, SkyToll</span> · <a href="Referencia_SkyToll.pdf" download data-i18n="ref_pdf">celá referencia (PDF)</a></footer>
+    </blockquote>
+  </div>
 </section>
 
-<section id="skills">
-<div class="sec-head reveal"><span class="sec-num"><span class="sec-in">In&nbsp;[</span>04<span class="sec-in">]:</span></span><h2 data-i18n="sec_skills">Technológie</h2><div class="rule"></div></div>
-<div class="skill-groups">
-<div class="skill-card reveal">
-<h3><span class="ic">⟨⟩</span> <span data-i18n="sk_lang">Jazyky &amp; frameworky</span></h3>
-<div class="tags"><span class="tag">Python</span><span class="tag">SQL / PL/SQL</span><span class="tag">JavaScript</span><span class="tag">Perl</span><span class="tag">FastAPI</span><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Litestar</span></div>
-</div>
-<div class="skill-card reveal">
-<h3><span class="ic">▤</span> <span data-i18n="sk_data">Databázy</span></h3>
-<div class="tags"><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">SQLite</span><span class="tag">Supabase</span><span class="tag">DynamoDB</span></div>
-</div>
-<div class="skill-card reveal">
-<h3><span class="ic">☁</span> <span data-i18n="sk_cloud">Cloud &amp; CI/CD</span></h3>
-<div class="tags"><span class="tag">Google Cloud Run</span><span class="tag">Render</span><span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">ECR</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Linux</span><span class="tag">Git / GitHub</span></div>
-</div>
-<div class="skill-card reveal">
-<h3><span class="ic">◎</span> <span data-i18n="sk_ops">Monitoring &amp; nástroje</span></h3>
-<div class="tags"><span class="tag">Zabbix</span><span class="tag">Grafana</span><span class="tag">Jira</span><span class="tag">HPSM</span><span class="tag">ITIL 4</span></div>
-</div>
-<div class="skill-card reveal">
-<h3><span class="ic">▣</span> <span data-i18n="sk_web">Frontend &amp; PWA</span></h3>
-<div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">PWA / Service Worker</span></div>
-</div>
-<div class="skill-card reveal">
-<h3><span class="ic">⚙</span> <span data-i18n="sk_auto">Automatizácia &amp; integrácie</span></h3>
-<div class="tags"><span class="tag">APScheduler</span><span class="tag">Playwright</span><span class="tag">JIRA API</span><span class="tag">SharePoint / Office365</span><span class="tag">Paramiko / SSH</span><span class="tag">ReportLab</span><span class="tag">pandas</span><span class="tag">openpyxl</span></div>
-</div>
-<div class="skill-card reveal">
-<h3><span class="ic">✦</span> <span data-i18n="sk_ai">AI / LLM integrácia</span></h3>
-<div class="tags"><span class="tag">Gemini API</span><span class="tag">Claude API</span><span class="tag">Groq</span><span class="tag">LLM log analysis</span><span class="tag">Whisper (speech-to-text)</span><span class="tag">Vision OCR</span><span class="tag">Vector DB</span><span class="tag">Claude Code (agentic development)</span></div>
-</div>
-<div class="skill-card reveal">
-<h3><span class="ic">◇</span> <span data-i18n="sk_domain">Mýtna doména</span></h3>
-<div class="tags"><span class="tag">EETS</span><span class="tag">Electronic tolling</span><span class="tag">Toll declarations</span><span class="tag">Rating &amp; billing</span><span class="tag">Whitelist / Blacklist</span><span class="tag">B2B XML interfaces</span><span class="tag">DWH ETL</span><span class="tag">Back-office</span></div>
-</div>
-</div>
+<section class="stop" id="skills" data-sign-key="nav_skills" data-sub="Python · Oracle · FastAPI · LLM" data-exit="4">
+  <div class="panel">
+    <div class="sign"><span class="exit">4</span><div><h2 data-i18n="sec_skills">Technológie</h2><small data-i18n="skills_sub">čo reálne používam</small></div></div>
+    <div class="skills">
+      <div><h3 data-i18n="sk_lang">Jazyky &amp; frameworky</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL / PL/SQL</span><span class="tag">JavaScript</span><span class="tag">Perl</span><span class="tag">FastAPI</span><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Litestar</span></div></div>
+      <div><h3 data-i18n="sk_data">Databázy</h3><div class="tags"><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">SQLite</span><span class="tag">Supabase</span><span class="tag">DynamoDB</span></div></div>
+      <div><h3 data-i18n="sk_cloud">Cloud &amp; CI/CD</h3><div class="tags"><span class="tag">Google Cloud Run</span><span class="tag">Render</span><span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">ECR</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Linux</span><span class="tag">Git / GitHub</span></div></div>
+      <div><h3 data-i18n="sk_ops">Monitoring &amp; nástroje</h3><div class="tags"><span class="tag">Zabbix</span><span class="tag">Grafana</span><span class="tag">Jira</span><span class="tag">HPSM</span><span class="tag">ITIL 4</span></div></div>
+      <div><h3 data-i18n="sk_web">Frontend &amp; PWA</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">PWA / Service Worker</span></div></div>
+      <div><h3 data-i18n="sk_auto">Automatizácia &amp; integrácie</h3><div class="tags"><span class="tag">APScheduler</span><span class="tag">Playwright</span><span class="tag">JIRA API</span><span class="tag">SharePoint / Office365</span><span class="tag">Paramiko / SSH</span><span class="tag">ReportLab</span><span class="tag">pandas</span><span class="tag">openpyxl</span></div></div>
+      <div><h3 data-i18n="sk_ai">AI / LLM integrácia</h3><div class="tags"><span class="tag">Gemini API</span><span class="tag">Claude API</span><span class="tag">Groq</span><span class="tag">LLM log analysis</span><span class="tag">Whisper (speech-to-text)</span><span class="tag">Vision OCR</span><span class="tag">Vector DB</span><span class="tag">Claude Code (agentic development)</span></div></div>
+      <div><h3 data-i18n="sk_domain">Mýtna doména</h3><div class="tags"><span class="tag">EETS</span><span class="tag">Electronic tolling</span><span class="tag">Toll declarations</span><span class="tag">Rating &amp; billing</span><span class="tag">Whitelist / Blacklist</span><span class="tag">B2B XML interfaces</span><span class="tag">DWH ETL</span><span class="tag">Back-office</span></div></div>
+    </div>
+  </div>
 </section>
 
-<section id="early-projects">
-<div class="sec-head reveal"><span class="sec-num"><span class="sec-in">In&nbsp;[</span>05<span class="sec-in">]:</span></span><h2 data-i18n="sec_early">Rané práce</h2><div class="rule"></div></div>
-<p class="early-note reveal" data-i18n="early_note">Prvé kroky vo webdevelopmente — jednoduché statické stránky pre reálnych klientov.</p>
-<div class="early-proj-grid" id="early-proj-grid"></div>
+<section class="stop" id="early-projects" data-sign-key="sec_more_work" data-sub="Flask · Django · HTML" data-exit="5">
+  <div class="panel wide">
+    <div class="sign"><span class="exit">5</span><div><h2 data-i18n="sec_more_work">Cvičné &amp; rané práce</h2><small data-i18n="early_sub">kde som začínal</small></div></div>
+    <h3 class="sub-head" style="margin-top:0" data-i18n="learning_projects">Cvičné projekty</h3>
+    <p class="sub-note" data-i18n="learning_note">Menšie aplikácie, na ktorých som sa učil Flask, Django a prácu s databázou.</p>
+    <ul class="plist compact" id="learning-list"></ul>
+    <h3 class="sub-head" data-i18n="sec_early">Rané práce</h3>
+    <p class="sub-note" data-i18n="early_note">Prvé kroky vo webdevelopmente — jednoduché statické stránky pre reálnych klientov.</p>
+    <ul class="plist compact" id="early-list"></ul>
+  </div>
 </section>
 
-<section id="edu">
-<div class="sec-head reveal"><span class="sec-num"><span class="sec-in">In&nbsp;[</span>06<span class="sec-in">]:</span></span><h2 data-i18n="sec_edu">Vzdelanie &amp; certifikáty</h2><div class="rule"></div></div>
-<div class="edu-grid reveal" id="edu-grid" style="margin-bottom:18px;"></div>
-<div class="cert-list reveal" id="cert-list"></div>
-<h3 class="reveal" data-i18n="langs_head" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;margin:28px 0 12px;">Jazyky</h3>
-<div class="cert-list reveal" id="lang-list"></div>
+<section class="stop" id="edu" data-sign-key="sec_edu" data-sub="Ing. · ITIL 4 · SK · DE · EN" data-exit="6">
+  <div class="panel">
+    <div class="sign"><span class="exit">6</span><div><h2 data-i18n="sec_edu">Vzdelanie &amp; certifikáty</h2><small>Žilinská univerzita · ITIL 4</small></div></div>
+    <div class="edu" id="edu-grid"></div>
+    <h3 class="sub-head" data-i18n="certs_head">Certifikáty</h3>
+    <ul class="chips" id="cert-list" style="margin-top:8px"></ul>
+    <h3 class="sub-head" data-i18n="langs_head">Jazyky</h3>
+    <ul class="chips" id="lang-list" style="margin-top:8px"></ul>
+  </div>
 </section>
 
-<section id="contact">
-<div class="sec-head reveal"><span class="sec-num"><span class="sec-in">In&nbsp;[</span>07<span class="sec-in">]:</span></span><h2 data-i18n="sec_contact">Kontakt</h2><div class="rule"></div></div>
-<p class="lead reveal" data-i18n="contact_lead" style="margin-bottom:24px;">Otvorený novým príležitostiam. Ozvite sa.</p>
-<div class="contact-row reveal">
-<a class="cbtn" href="mailto:lipnicanmilos@gmail.com"><span class="ic">✉</span> lipnicanmilos@gmail.com</a>
-<a class="cbtn" href="https://www.linkedin.com/in/miloš-lipničan-b112b517b" target="_blank" rel="noopener"><span class="ic">in</span> LinkedIn</a>
-<a class="cbtn" href="https://github.com/Lipnicanmilos" target="_blank" rel="noopener"><span class="ic">⌨</span> GitHub</a>
-</div>
+<section class="stop" id="contact" data-sign-key="nav_contact" data-sub-key="contact_sub" data-exit="7">
+  <div class="panel">
+    <div class="sign"><span class="exit">7</span><div><h2 data-i18n="sec_contact">Kontakt</h2><small data-i18n="contact_lead">Otvorený novým príležitostiam. Ozvite sa.</small></div></div>
+    <div class="contact">
+      <a href="mailto:lipnicanmilos@gmail.com">lipnicanmilos@gmail.com <span>e-mail</span></a>
+      <a href="https://www.linkedin.com/in/miloš-lipničan-b112b517b" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+      <a href="https://github.com/Lipnicanmilos" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+    </div>
+    <footer class="end"><span data-i18n="end_note">Koniec úseku. Ďakujem za jazdu.</span><br>© <span id="year"></span> Ing. Miloš Lipničan · <span data-i18n="footer_built">statická stránka na GitHub Pages</span></footer>
+  </div>
 </section>
 </main>
 
-<footer>
-<div class="wrap">© <span id="year"></span> Ing. Miloš Lipničan · <span data-i18n="footer_built">statická stránka na GitHub Pages</span></div>
-</footer>
+<div class="hud" aria-hidden="true">
+  <span>KM <b id="hudKm">0.0</b></span>
+  <span class="opt"><span data-i18n="hud_sec" style="padding:0;border:0">ÚSEK</span> <b id="hudSec">Bratislava</b></span>
+  <span><span data-i18n="hud_pass" style="padding:0;border:0">PREJAZDY</span> <b id="hudPass">0</b></span>
+  <span class="ok opt"><i></i><b data-i18n="hud_ok">PREVÁDZKA OK</b></span>
+</div>
 
 <script>
 var EXP = [
@@ -914,269 +668,387 @@ stat_years:"Jahre IT-Erfahrung", stat_projects:"Projekte", stat_tech:"Technologi
 live:"Live", code:"Code", now:"heute"
 }
 };
+
+/* Doplnkové texty pre 3D verziu (V3) */
+(function(){
+var ADD = {
+sk:{ eyebrow:"km 0 · Bratislava · prevádzka 24/7", offer_sub:"šesť oblastí, v ktorých pracujem denne", proj_sub:"dva hlavné projekty a ďalšie",
+  exp_sub:"jedna firma, tri úrovne zodpovednosti", skills_sub:"čo reálne používam", sec_more_work:"Cvičné & rané práce", early_sub:"kde som začínal",
+  certs_head:"Certifikáty", contact_sub:"Otvorený novým príležitostiam", end_note:"Koniec úseku. Ďakujem za jazdu.",
+  hud_sec:"ÚSEK", hud_pass:"PREJAZDY", hud_ok:"PREVÁDZKA OK" },
+en:{ eyebrow:"km 0 · Bratislava · 24/7 operations", offer_sub:"six areas I work in every day", proj_sub:"two main projects and more",
+  exp_sub:"one company, three levels of responsibility", skills_sub:"what I actually use", sec_more_work:"Learning & early work", early_sub:"where I started",
+  certs_head:"Certificates", contact_sub:"Open to new opportunities", end_note:"End of the route. Thanks for the ride.",
+  hud_sec:"SECTION", hud_pass:"PASSES", hud_ok:"OPERATIONS OK" },
+de:{ eyebrow:"km 0 · Bratislava · Betrieb rund um die Uhr", offer_sub:"sechs Bereiche, in denen ich täglich arbeite", proj_sub:"zwei Hauptprojekte und mehr",
+  exp_sub:"ein Unternehmen, drei Verantwortungsstufen", skills_sub:"was ich tatsächlich nutze", sec_more_work:"Lern- & frühe Arbeiten", early_sub:"wo ich angefangen habe",
+  certs_head:"Zertifikate", contact_sub:"Offen für neue Möglichkeiten", end_note:"Ende der Strecke. Danke für die Fahrt.",
+  hud_sec:"ABSCHNITT", hud_pass:"DURCHFAHRTEN", hud_ok:"BETRIEB OK" }
+};
+for (var l in ADD) for (var k in ADD[l]) I18N[l][k] = ADD[l][k];
+})();
+
 var lang = "sk";
-function renderTimeline(){
-var t=I18N[lang];
-document.getElementById("timeline").innerHTML = EXP.map(function(e){
-var period = e.from+' — '+(e.to || t.now);
-var pts = e[lang+"_pts"].map(function(x){ return '<li>'+x+'</li>'; }).join("");
-return '<div class="tl-item reveal in"><div class="tl-period">'+period+'</div><div class="role">'+e[lang]+'</div><div class="meta">'+e.company+'</div><ul class="tl-pts">'+pts+'</ul></div>';
-}).join("");
+function links(p){
+  var t=I18N[lang], h="";
+  if(p.live) h+='<a href="'+p.live+'" target="_blank" rel="noopener">'+t.live+' ↗</a>';
+  if(p.code) h+='<a href="'+p.code+'" target="_blank" rel="noopener">'+t.code+' ↗</a>';
+  return h ? '<div class="links">'+h+'</div>' : '';
 }
 function renderProjects(){
-var t=I18N[lang];
-document.getElementById("proj-grid").innerHTML = PROJECTS.map(function(p){
-var links="";
-if(p.live) links+='<a href="'+p.live+'" target="_blank" rel="noopener"><span class="ic">↗</span>'+t.live+'</a>';
-if(p.code) links+='<a href="'+p.code+'" target="_blank" rel="noopener"><span class="ic">⌨</span>'+t.code+'</a>';
-return '<article class="proj reveal in"><img class="proj-cover" src="'+p.img+'" alt="'+p.name+'" loading="lazy"><h3>'+p.name+'</h3><div class="stack">'+p.stack+'</div><p>'+p[lang]+'</p><div class="proj-links">'+links+'</div></article>';
-}).join("");
+  document.getElementById("proj-list").innerHTML = PROJECTS.map(function(p){
+    return '<li><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" width="800" height="400"><div><h4>'+p.name+'</h4><div class="stack">'+p.stack+'</div><p>'+p[lang]+'</p>'+links(p)+'</div></li>';
+  }).join("");
 }
-function compactCards(list){
-var t=I18N[lang];
-return list.map(function(p){
-var links="";
-if(p.live) links+='<a href="'+p.live+'" target="_blank" rel="noopener"><span class="ic">↗</span>'+t.live+'</a>';
-if(p.code) links+='<a href="'+p.code+'" target="_blank" rel="noopener"><span class="ic">⌨</span>'+t.code+'</a>';
-return '<article class="early-proj reveal in"><div class="pic">'+p.icon+'</div><h3>'+p.name+'</h3><div class="stack">'+p.stack+'</div><p>'+p[lang]+'</p><div class="early-proj-links">'+links+'</div></article>';
-}).join("");
+function compact(list, id){
+  document.getElementById(id).innerHTML = list.map(function(p){
+    return '<li><span class="ic" aria-hidden="true">'+p.icon+'</span><div><h4>'+p.name+'</h4><div class="stack">'+p.stack+'</div><p>'+p[lang]+'</p>'+links(p)+'</div></li>';
+  }).join("");
 }
-function renderEarlyProjects(){
-document.getElementById("early-proj-grid").innerHTML = compactCards(EARLY_PROJECTS);
-document.getElementById("learning-grid").innerHTML = compactCards(LEARNING);
+function renderTimeline(){
+  var t=I18N[lang];
+  document.getElementById("timeline").innerHTML = EXP.map(function(e){
+    var pts = e[lang+"_pts"].map(function(x){ return '<li>'+x+'</li>'; }).join("");
+    return '<li><span class="post" aria-hidden="true">'+e.from.slice(-4)+'</span><h3>'+e[lang]+'</h3><div class="when">'+e.company+' · '+e.from+' – '+(e.to || t.now)+'</div><ul>'+pts+'</ul></li>';
+  }).join("");
 }
 function renderEdu(){
-document.getElementById("edu-grid").innerHTML = EDU.map(function(e){
-return '<div class="edu-card"><h3>'+e[lang]+'</h3><div class="meta">'+e.meta+'</div><p>'+e[lang+"_d"]+'</p></div>';
-}).join("");
-document.getElementById("cert-list").innerHTML = CERTS.map(function(c){
-return '<div class="cert"><span class="ic">✓</span>'+c+'</div>';
-}).join("");
-}
-function renderLangs(){
-document.getElementById("lang-list").innerHTML = LANGS.map(function(l){
-return '<div class="cert"><span class="ic">'+l.flag+'</span>'+l[lang]+'</div>';
-}).join("");
+  document.getElementById("edu-grid").innerHTML = EDU.map(function(e){
+    return '<div><h3>'+e[lang]+'</h3><div class="meta">'+e.meta+'</div><p>'+e[lang+"_d"]+'</p></div>';
+  }).join("");
+  document.getElementById("cert-list").innerHTML = CERTS.map(function(c){ return '<li>'+c+'</li>'; }).join("");
+  document.getElementById("lang-list").innerHTML = LANGS.map(function(l){ return '<li>'+l.flag+' '+l[lang]+'</li>'; }).join("");
 }
 function applyLang(l){
-lang=l; document.documentElement.lang=l;
-var t=I18N[l];
-document.querySelectorAll("[data-i18n]").forEach(function(el){
-var k=el.getAttribute("data-i18n"); if(t[k]) el.textContent=t[k];
-});
+  lang=l; document.documentElement.lang=l;
+  var t=I18N[l];
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n"); if(t[k]) el.textContent=t[k];
+  });
+  ["sk","en","de"].forEach(function(code){
+    var b=document.getElementById("bt-"+code), on=(l===code);
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  try{localStorage.setItem("lang", l);}catch(e){}
+  document.getElementById("cvLink").href = (l==="sk") ? "CV_Milos_Lipnican.pdf" : "CV_Milos_Lipnican_EN.pdf";
+  renderProjects(); compact(LEARNING,"learning-list"); compact(EARLY_PROJECTS,"early-list"); renderTimeline(); renderEdu();
+  document.dispatchEvent(new CustomEvent("langchange"));
+}
 ["sk","en","de"].forEach(function(code){
-var b=document.getElementById("bt-"+code), on=(l===code);
-b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false");
+  document.getElementById("bt-"+code).addEventListener("click", function(){ applyLang(code); });
 });
-try{localStorage.setItem("lang", l);}catch(e){}
-// CV na stiahnutie podľa jazyka (DE zatiaľ zdieľa anglickú verziu)
-document.getElementById("cvLink").href = (l==="sk") ? "CV_Milos_Lipnican.pdf" : "CV_Milos_Lipnican_EN.pdf";
-renderTimeline(); renderProjects(); renderEarlyProjects(); renderEdu(); renderLangs();
-}
-function initReveal(){
-var io=new IntersectionObserver(function(entries){
-entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
-},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
-}
-document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("bt-sk").onclick=function(){applyLang("sk");};
-document.getElementById("bt-en").onclick=function(){applyLang("en");};
-document.getElementById("bt-de").onclick=function(){applyLang("de");};
-// Jazyk: zapamätaná voľba > jazyk prehliadača > EN
+document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("statProjects").textContent = document.querySelectorAll(".feat").length + PROJECTS.length + LEARNING.length;
 (function(){
-var stored=null; try{stored=localStorage.getItem("lang");}catch(e){}
-if(stored && I18N[stored]){ applyLang(stored); return; }
-var nav=(navigator.language||"en").slice(0,2).toLowerCase();
-var map={sk:"sk",cs:"sk",de:"de",at:"de"};
-applyLang(map[nav]||(I18N[nav]?nav:"en"));
-})();
-initReveal();
-
-// Count-up štatistiky v hero
-(function(){
-var stats=document.getElementById("stats"); if(!stats) return;
-// počet projektov = vybrané projekty (Lexinova, InfraDesk) + mriežka + cvičné
-var sp=document.getElementById("statProjects");
-var nProj=document.querySelectorAll(".feat").length+PROJECTS.length+LEARNING.length;
-if(sp){ sp.setAttribute("data-target", nProj); sp.textContent=nProj; }
-var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var els=stats.querySelectorAll(".count");
-if(reduce) return;
-// HTML nesie finálne čísla; animácia štartuje od 0 až tu, keď JS beží
-els.forEach(function(el){ el.textContent="0"; });
-var done=false;
-var io=new IntersectionObserver(function(entries){
-entries.forEach(function(en){
-if(!en.isIntersecting||done) return;
-done=true; io.disconnect();
-var t0=performance.now(), DUR=1100;
-(function tick(now){
-var p=Math.min((now-t0)/DUR,1), ease=1-Math.pow(1-p,3);
-els.forEach(function(el){ el.textContent=Math.round(ease*parseInt(el.getAttribute("data-target"),10)); });
-if(p<1) requestAnimationFrame(tick);
-})(t0);
-});
-},{threshold:.4});
-io.observe(stats);
-})();
-
-// 3D tilt na projektových kartách + spotlight na kartách (len myš, bez reduced motion)
-(function(){
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-if(window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
-var MAX=6; // stupňov
-function bindTilt(card){
-card.addEventListener("pointermove",function(e){
-var r=card.getBoundingClientRect();
-var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
-card.classList.add("tilt");
-card.style.setProperty("--ry",((px-.5)*2*MAX).toFixed(2)+"deg");
-card.style.setProperty("--rx",((.5-py)*2*MAX).toFixed(2)+"deg");
-card.style.setProperty("--mx",(px*100).toFixed(1)+"%");
-card.style.setProperty("--my",(py*100).toFixed(1)+"%");
-});
-card.addEventListener("pointerleave",function(){
-card.classList.remove("tilt");
-card.style.removeProperty("--rx"); card.style.removeProperty("--ry");
-});
-}
-function bindSpot(card){
-card.addEventListener("pointermove",function(e){
-var r=card.getBoundingClientRect();
-card.style.setProperty("--mx",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
-card.style.setProperty("--my",((e.clientY-r.top)/r.height*100).toFixed(1)+"%");
-});
-}
-// karty projektov sa renderujú cez JS → delegácia po vykreslení
-function bindAll(){
-document.querySelectorAll(".proj").forEach(function(c){ if(!c._tiltBound){ c._tiltBound=true; bindTilt(c); } });
-document.querySelectorAll(".skill-card, .stat, .offer-card").forEach(function(c){ if(!c._spotBound){ c._spotBound=true; bindSpot(c); } });
-}
-bindAll();
-// po prepnutí jazyka sa .proj karty prerenderujú
-["bt-sk","bt-en","bt-de"].forEach(function(id){
-document.getElementById(id).addEventListener("click",function(){ setTimeout(bindAll,0); });
-});
-})();
-
-// Scroll FX: kreslenie timeline + parallax coverov (rAF throttling)
-(function(){
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-function ensureTl(){
-var tl=document.getElementById("timeline"); if(!tl) return;
-tl.classList.add("tl-anim");
-if(!tl.querySelector(".tl-fill")){
-var f=document.createElement("div"); f.className="tl-fill"; tl.appendChild(f);
-}
-}
-
-function updateTimeline(){
-var tl=document.getElementById("timeline"); if(!tl) return;
-var fill=tl.querySelector(".tl-fill"); if(!fill) return;
-var r=tl.getBoundingClientRect();
-var p=Math.min(Math.max((window.innerHeight*.72 - r.top)/r.height, 0), 1);
-var hpx=Math.max(0, p*(r.height-12));
-fill.style.height=hpx+"px";
-tl.querySelectorAll(".tl-item").forEach(function(it){
-it.classList.toggle("on", it.offsetTop+8 <= hpx+6);
-});
-}
-
-function updateParallax(){
-var vh=window.innerHeight;
-document.querySelectorAll(".proj-cover").forEach(function(img){
-var r=img.getBoundingClientRect();
-if(r.bottom<0 || r.top>vh) return;
-var off=((r.top+r.height/2) - vh/2)/vh;
-img.style.setProperty("--py",(off*18).toFixed(1)+"px");
-});
-}
-
-var ticking=false;
-function update(){ ticking=false; updateTimeline(); updateParallax(); }
-function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
-window.addEventListener("scroll", onScroll, {passive:true});
-window.addEventListener("resize", onScroll);
-// prerender po zmene jazyka zmaže .tl-fill → obnov
-["bt-sk","bt-en","bt-de"].forEach(function(id){
-document.getElementById(id).addEventListener("click",function(){ setTimeout(function(){ ensureTl(); update(); },0); });
-});
-ensureTl(); update();
-})();
-
-(function(){
-  var reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var prog = document.getElementById("scrollProg");
-  var commTag = document.getElementById("commTag");
-  var scrollP = 0;
-
-  function updateScroll(){
-    var h = document.documentElement;
-    var max = (h.scrollHeight - h.clientHeight) || 1;
-    scrollP = Math.min(Math.max(window.scrollY / max, 0), 1);
-    if(prog) prog.style.width = (scrollP*100) + "%";
-  }
-  window.addEventListener("scroll", updateScroll, {passive:true});
-  window.addEventListener("resize", updateScroll);
-  updateScroll();
-
-  if(reduce) return;
-
-  var order = ["nUser","nPy","nDb","nAi","nCloud"];
-  var els = order.map(function(id){ return document.getElementById(id); });
-  var labels = ["GET /data","query()","INSERT","predict()","200 OK"];
-  var CYCLE = 5000;
-  var t0 = performance.now();
-
-  function tickSync(now){
-    var t = ((now - t0) % CYCLE) / CYCLE;
-    var idx = Math.min(Math.floor(t * els.length), els.length-1);
-    for(var i=0;i<els.length;i++){ els[i].classList.toggle("lit", i===idx); }
-    if(commTag){
-      var li = Math.min(Math.floor(t * labels.length), labels.length-1);
-      commTag.textContent = labels[li];
-    }
-    requestAnimationFrame(tickSync);
-  }
-  requestAnimationFrame(tickSync);
+  var stored=null; try{stored=localStorage.getItem("lang");}catch(e){}
+  if(stored && I18N[stored]){ applyLang(stored); return; }
+  var nav=(navigator.language||"en").slice(0,2).toLowerCase();
+  var map={sk:"sk",cs:"sk",de:"de"};
+  applyLang(map[nav] || (I18N[nav] ? nav : "en"));
 })();
 </script>
 
-<script>
-(function(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // Dotykové zariadenia: častice vypni (výkon/batéria) — sú len dekoratívne.
-  if(window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
-  const canvas=document.getElementById('particle-canvas'); if(!canvas) return;
-  const ctx=canvas.getContext('2d'); let w,h,particles=[]; const maxParts=50;
-  function resize(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
-  window.addEventListener('resize',resize); resize();
-  for(let i=0;i<maxParts;i++){ particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.5,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,opacity:Math.random()*0.6+0.2,c:(i%4===0)?'255,212,59':'75,139,190'}); }
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    for(let p of particles){
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(${p.c},${p.opacity})`; ctx.fill();
-      p.x+=p.vx; p.y+=p.vy;
-      if(p.x<-10||p.x>w+10) p.vx*=-1;
-      if(p.y<-10||p.y>h+10) p.vy*=-1;
-    }
-    requestAnimationFrame(draw);
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+/* 3D scéna: nočná diaľnica, brána na každý úsek stránky. Kamera ide podľa scrollu. */
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOBILE = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+const sections = [...document.querySelectorAll('.stop')];
+const exitLinks = [...document.querySelectorAll('#exits a')];
+const hudKm = document.getElementById('hudKm'), hudSec = document.getElementById('hudSec'), hudPass = document.getElementById('hudPass');
+const tr = () => window.I18N[window.lang] || window.I18N.sk;
+const signTitle = sec => sec.dataset.sign || tr()[sec.dataset.signKey] || '';
+const signSub = sec => sec.dataset.sub || tr()[sec.dataset.subKey] || '';
+
+/* --- Geometria trasy --- */
+const GAP = 110, FIRST = -40, CAM_BACK = 30, TILE = 30;
+const gantryZ = sections.map((_, i) => FIRST - i * GAP);
+const ROAD_START = 90;
+const ROAD_LEN = Math.ceil((ROAD_START - gantryZ.at(-1) + 600) / TILE) * TILE;
+const LANES_AWAY = [2.35, 5.85], LANES_ONCOMING = [-2.35, -5.85];
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene'), antialias: !MOBILE, powerPreference: 'high-performance' });
+} catch (e) {
+  document.body.classList.add('no-webgl');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const BG = new THREE.Color(0x0a0e13);
+const scene = new THREE.Scene();
+scene.background = BG;
+scene.fog = new THREE.FogExp2(BG, 0.0125);
+
+const camera = new THREE.PerspectiveCamera(MOBILE ? 68 : 55, innerWidth / innerHeight, 0.1, 900);
+camera.position.set(0.6, 4.6, gantryZ[0] + CAM_BACK);
+
+scene.add(new THREE.HemisphereLight(0x6a7f9e, 0x0b0f14, 0.7));
+const moon = new THREE.DirectionalLight(0xa9bcd8, 0.5);
+moon.position.set(-20, 40, 10);
+scene.add(moon);
+
+/* --- Textúry kreslené na canvase (žiadne externé obrázky) --- */
+function roadTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 768;
+  const g = c.getContext('2d'), ppu = 512 / 20, X = x => (x + 10) * ppu;
+  g.fillStyle = '#14191f'; g.fillRect(0, 0, 512, 768);
+  for (let i = 0; i < 9000; i++) { const v = 18 + Math.random() * 16; g.fillStyle = `rgb(${v},${v + 2},${v + 5})`; g.fillRect(Math.random() * 512, Math.random() * 768, 2, 2); }
+  for (const side of [-1, 1]) {   // svetlo pod sodíkovými lampami (lampa je v strede dlaždice)
+    const gr = g.createRadialGradient(X(side * 6.6), 384, 0, X(side * 6.6), 384, 260);
+    gr.addColorStop(0, 'rgba(244,163,64,.42)'); gr.addColorStop(.5, 'rgba(244,163,64,.12)'); gr.addColorStop(1, 'rgba(244,163,64,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 768);
   }
-  draw();
-})();
-(function(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const blobs=document.querySelectorAll('.blob'); if(!blobs.length) return;
-  document.addEventListener('mousemove',function(e){
-    const x=e.clientX/window.innerWidth, y=e.clientY/window.innerHeight;
-    const moveX=(x-0.5)*40, moveY=(y-0.5)*40;
-    blobs[0].style.transform=`translate(${moveX}px,${moveY}px)`;
-    if(blobs[1]) blobs[1].style.transform=`translate(${-moveX*0.7}px,${-moveY*0.7}px)`;
-  });
-})();
+  g.fillStyle = '#d9dde2';
+  for (const s of [-1, 1]) {
+    g.fillRect(X(s * 7.6) - 3, 0, 6, 768);
+    g.fillRect(X(s * 0.6) - 2.5, 0, 5, 768);
+    for (let k = 0; k < 3; k++) g.fillRect(X(s * 4.1) - 2.5, k * 256 + 40, 5, 4 * 25.6);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(1, ROAD_LEN / TILE); t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.4, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+const GLOW = glowTexture();
+
+function fit(g, text, weight, size, min, maxW) {
+  g.font = `${weight} ${size}px Overpass`;
+  while (g.measureText(text).width > maxW && size > min) { size -= 2; g.font = `${weight} ${size}px Overpass`; }
+}
+function signTexture(title, sub, exit) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 384;
+  const g = c.getContext('2d');
+  const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+  g.fillStyle = '#0E6B45'; rr(0, 0, 1024, 384, 34); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 10; rr(18, 18, 988, 348, 24); g.stroke();
+  let x = 64;
+  if (exit) {
+    g.fillStyle = '#fff'; rr(64, 70, 110, 110, 14); g.fill();
+    g.fillStyle = '#0E6B45'; g.font = '800 84px Overpass'; g.textAlign = 'center'; g.fillText(exit, 119, 160);
+    g.textAlign = 'left'; x = 210;
+  }
+  g.fillStyle = '#fff';
+  fit(g, title, 800, 128, 40, 880 - x); g.fillText(title, x, 180);
+  g.globalAlpha = .88; fit(g, sub, 600, 50, 26, 880); g.fillText(sub, 64, 300); g.globalAlpha = 1;
+  g.font = '800 86px Overpass'; g.textAlign = 'right'; g.fillText('↑', 960, 170);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+
+/* --- Cesta, terén, zvodidlá --- */
+const road = new THREE.Mesh(new THREE.PlaneGeometry(20, ROAD_LEN), new THREE.MeshBasicMaterial({ map: roadTexture() }));
+road.rotation.x = -Math.PI / 2;
+road.position.set(0, 0, ROAD_START - ROAD_LEN / 2);
+scene.add(road);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, ROAD_LEN + 400), new THREE.MeshBasicMaterial({ color: 0x0c1015 }));
+ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.03, road.position.z);
+scene.add(ground);
+
+const steel = new THREE.MeshStandardMaterial({ color: 0x9aa4b0, metalness: .7, roughness: .45, emissive: 0x151b22 });
+const barrier = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.8, ROAD_LEN), steel);
+barrier.position.set(0, 0.4, road.position.z);
+scene.add(barrier);
+
+/* --- Sodíkové lampy (instancované) --- */
+const tiles = ROAD_LEN / TILE;
+const box = new THREE.BoxGeometry(1, 1, 1);
+const poles = new THREE.InstancedMesh(box, steel, tiles * 4);
+const heads = new THREE.InstancedMesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(4.2, 2.4, 0.9) }), tiles * 2);
+{
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+  let pi = 0, hi = 0;
+  for (let k = 0; k < tiles; k++) {
+    const z = ROAD_START - TILE / 2 - k * TILE;
+    for (const side of [-1, 1]) {
+      poles.setMatrixAt(pi++, m.compose(p.set(side * 9.2, 5, z), q, s.set(.22, 10, .22)));
+      poles.setMatrixAt(pi++, m.compose(p.set(side * 8.1, 9.9, z), q, s.set(2.2, .15, .15)));
+      heads.setMatrixAt(hi++, m.compose(p.set(side * 7.1, 9.75, z), q, s.set(1.1, .18, .45)));
+    }
+  }
+}
+scene.add(poles, heads);
+
+/* --- Mýtne brány = úseky stránky --- */
+const gantries = [];
+await Promise.allSettled([document.fonts.load('800 100px Overpass'), document.fonts.load('600 50px Overpass')]);
+const housing = new THREE.MeshStandardMaterial({ color: 0x2a3138, metalness: .4, roughness: .5 });
+const signBack = new THREE.MeshStandardMaterial({ color: 0x0b5a3a, roughness: .7 });
+sections.forEach((sec, i) => {
+  const z = gantryZ[i], grp = new THREE.Group();
+  const part = (w, h, d, x, y, zz, mat = steel) => { const o = new THREE.Mesh(box, mat); o.scale.set(w, h, d); o.position.set(x, y, zz); grp.add(o); return o; };
+  part(.45, 9, .45, 0.95, 4.5, 0); part(.45, 9, .45, 8.4, 4.5, 0);
+  part(7.9, .25, .25, 4.67, 7.2, -.35); part(7.9, .25, .25, 4.67, 7.2, .35);
+  part(7.9, .25, .25, 4.67, 8.3, -.35); part(7.9, .25, .25, 4.67, 8.3, .35);
+  for (let k = 0; k < 9; k++) { const d = part(.08, 1.4, .08, 1.2 + k * .87, 7.75, .35); d.rotation.z = k % 2 ? .6 : -.6; }
+  const led = new THREE.MeshBasicMaterial({ color: 0x4c8df6 });
+  for (const lx of LANES_AWAY) { part(.7, .5, .9, lx, 6.75, 0, housing); part(.22, .1, .05, lx, 6.55, .46, led); }
+  part(7.6, 2.95, .18, 4.67, 9.95, .05, signBack);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 2.81), new THREE.MeshBasicMaterial({ color: new THREE.Color(.9, .9, .9) }));
+  face.position.set(4.67, 9.95, .15); grp.add(face);
+  grp.position.z = z; scene.add(grp);
+  gantries.push({ z, led, face, sec, flash: 0 });
+});
+function drawSigns() {
+  for (const gt of gantries) {
+    gt.face.material.map?.dispose();
+    gt.face.material.map = signTexture(signTitle(gt.sec), signSub(gt.sec), gt.sec.dataset.exit);
+    gt.face.material.needsUpdate = true;
+  }
+}
+drawSigns();
+
+/* --- Hviezdy a žiara mesta na horizonte --- */
+{
+  const n = 1400, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, r = 500 + Math.random() * 200, h = 40 + Math.random() * 320; pos.set([Math.cos(a) * r, h, Math.sin(a) * r], i * 3); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  camera.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x9fb2cc, size: 1.4, sizeAttenuation: false, fog: false, transparent: true, opacity: .7 })));
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: 0x8a4e16, fog: false, transparent: true, opacity: .55, depthWrite: false }));
+  glow.scale.set(900, 160, 1); glow.position.set(0, -20, -620);
+  camera.add(glow);
+  scene.add(camera);
+}
+
+/* --- Vozidlá --- */
+const COLORS = [0x2b3440, 0x3c1f22, 0x1f2c3d, 0x444b52, 0x5b5f63, 0x1d2a24, 0x6b6e70];
+const headMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 4.6, 3.8) });
+const tailMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .25, .2) });
+const beamMat = new THREE.MeshBasicMaterial({ map: GLOW, color: 0xffe2b0, transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false });
+const beamGeo = new THREE.PlaneGeometry(1, 1);
+const vehicles = [];
+function makeVehicle(away, lane, z) {
+  const truck = Math.random() < .28, L = truck ? 11 : 4.3, W = truck ? 2.5 : 1.85, H = truck ? 3.4 : 1.3;
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(box, new THREE.MeshStandardMaterial({ color: COLORS[Math.random() * COLORS.length | 0], metalness: .6, roughness: .4 }));
+  body.scale.set(W, H, L); body.position.y = H / 2 + .35; g.add(body);
+  if (!truck) { const cab = new THREE.Mesh(box, body.material); cab.scale.set(W * .86, .55, L * .5); cab.position.set(0, H + .6, .2); g.add(cab); }
+  for (const sx of [-1, 1]) {
+    const h = new THREE.Mesh(box, headMat); h.scale.set(.32, .14, .05); h.position.set(sx * (W / 2 - .3), .85, -L / 2 - .03); g.add(h);
+    const t = new THREE.Mesh(box, tailMat); t.scale.set(.32, .14, .05); t.position.set(sx * (W / 2 - .3), .9, L / 2 + .03); g.add(t);
+  }
+  const beam = new THREE.Mesh(beamGeo, beamMat); beam.rotation.x = -Math.PI / 2; beam.scale.set(3.6, 9, 1); beam.position.set(0, .04, -L / 2 - 4.5); g.add(beam);
+  if (!away) g.rotation.y = Math.PI;
+  g.position.set(lane, 0, z);
+  scene.add(g);
+  return { g, away, lane, speed: (away ? 1 : 1.15) * (truck ? 18 : 26 + Math.random() * 12) };
+}
+const N = MOBILE ? 14 : 26;
+for (let i = 0; i < N; i++) {
+  const away = i % 2 === 0, lanes = away ? LANES_AWAY : LANES_ONCOMING;
+  vehicles.push(makeVehicle(away, lanes[Math.random() * 2 | 0], camera.position.z - Math.random() * 380 + 20));
+}
+
+/* --- Dátové pakety: prejazd pod bránou pošle záznam do backendu --- */
+const packets = [];
+const pktGeo = new THREE.SphereGeometry(.16, 10, 8);
+for (let i = 0; i < 60; i++) {
+  const mesh = new THREE.Mesh(pktGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, 2.0, 4.2), transparent: true }));
+  mesh.visible = false; scene.add(mesh);
+  packets.push({ mesh, v: new THREE.Vector3(), life: 0 });
+}
+let pktIdx = 0, passes = 0;
+function emit(x, z) {
+  const pk = packets[pktIdx++ % packets.length];
+  pk.mesh.position.set(x, 6.6, z); pk.v.set(-2 - Math.random() * 3, 7 + Math.random() * 4, -1 - Math.random() * 3);
+  pk.life = 1; pk.mesh.visible = true;
+}
+
+/* --- Post-processing (bloom len na desktope) --- */
+let composer = null;
+if (!MOBILE) {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .85, .55, .6));
+  composer.addPass(new OutputPass());
+}
+
+/* --- Scroll → poloha kamery --- */
+let tops = [];
+const measure = () => { tops = sections.map(s => s.offsetTop); };
+measure();
+addEventListener('load', measure);
+new ResizeObserver(measure).observe(document.getElementById('main'));
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let current = -1;
+function targetZ() {
+  const y = scrollY + innerHeight * .35;
+  let i = 0; for (let k = 0; k < tops.length; k++) if (y >= tops[k]) i = k;
+  const start = tops[i], end = tops[i + 1] ?? document.documentElement.scrollHeight;
+  const t = smooth(.5, 1, (y - start) / (end - start));   // najprv zastaví pred bránou, potom ňou prejde
+  const zA = gantryZ[i] + CAM_BACK, zB = (gantryZ[i + 1] ?? gantryZ[i] - GAP * .6) + CAM_BACK;
+  if (i !== current) {
+    current = i; hudSec.textContent = signTitle(sections[i]);
+    exitLinks.forEach(a => a.classList.toggle('on', a.hash === '#' + sections[i].id));
+  }
+  return zA + (zB - zA) * t;
+}
+document.addEventListener('langchange', () => { drawSigns(); current = -1; measure(); });
+
+const mouse = { x: 0, y: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth - .5; mouse.y = e.clientY / innerHeight - .5; });
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer?.setSize(innerWidth, innerHeight); measure();
+});
+
+/* --- Slučka --- */
+const clock = new THREE.Clock();
+const look = new THREE.Vector3();
+camera.position.z = targetZ();
+function frame() {
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const tz = targetZ();
+  camera.position.z = REDUCED ? tz : camera.position.z + (tz - camera.position.z) * Math.min(1, dt * 3.2);
+  const mx = REDUCED ? 0 : mouse.x, my = REDUCED ? 0 : mouse.y;
+  camera.position.x += ((0.6 + mx * 1.4) - camera.position.x) * .05;
+  camera.position.y += ((4.6 - my * .8 + (REDUCED ? 0 : Math.sin(t * .7) * .06)) - camera.position.y) * .05;
+  look.set(2.4 + mx * 2, 5.2 - my, camera.position.z - 40);
+  camera.lookAt(look);
+
+  const cz = camera.position.z;
+  if (!REDUCED) for (const v of vehicles) {
+    const prev = v.g.position.z;
+    v.g.position.z += (v.away ? -1 : 1) * v.speed * dt;
+    const z = v.g.position.z;
+    if (v.away) {
+      for (const gt of gantries) if (prev > gt.z && z <= gt.z) { gt.flash = 1; emit(v.lane, gt.z); hudPass.textContent = ++passes; }
+      if (z < cz - 420) v.g.position.z = cz + 25 + Math.random() * 30;
+    } else if (z > cz + 25) v.g.position.z = cz - 380 - Math.random() * 60;
+  }
+  for (const gt of gantries) { gt.flash = Math.max(0, gt.flash - dt * 2.5); gt.led.color.setRGB(.3 + gt.flash * 1.5, .55 + gt.flash * 2.5, .96 + gt.flash * 5); }
+  for (const pk of packets) {
+    if (pk.life <= 0) continue;
+    pk.life -= dt * .45; pk.v.y += dt * 4;
+    pk.mesh.position.addScaledVector(pk.v, dt);
+    pk.mesh.material.opacity = Math.max(0, pk.life);
+    if (pk.life <= 0) pk.mesh.visible = false;
+  }
+  hudKm.textContent = Math.max(0, (gantryZ[0] + CAM_BACK - cz) / 100).toFixed(1);
+  composer ? composer.render() : renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+frame();
 </script>
 </body>
 </html>
