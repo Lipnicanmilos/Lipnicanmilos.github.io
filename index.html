@@ -147,7 +147,9 @@ h1{font:800 clamp(42px,6vw,66px)/.98 var(--display);letter-spacing:-.01em;margin
 
 /* Projekty */
 .feat{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px;background:var(--asphalt-2)}
-.feat img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:#0d1117}
+/* Covery sú 2:1 a nesú názov projektu — nikdy ich neorezávať (height:auto prebije atribút height="400"). */
+.feat .media{padding:14px 14px 0}
+.feat img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:#0d1117;border-radius:6px;border:1px solid var(--line)}
 .feat .in{padding:16px 18px 18px}
 .badge{font:600 11px/1.3 var(--mono);letter-spacing:.1em;color:var(--sodium);margin-bottom:8px}
 .feat h3{font:800 23px/1.1 var(--display);margin-bottom:6px}
@@ -160,9 +162,9 @@ h1{font:800 clamp(42px,6vw,66px)/.98 var(--display);letter-spacing:-.01em;margin
 .sub-head{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:26px 0 4px}
 .sub-note{font-size:14px;color:var(--muted);margin-bottom:6px}
 .plist{list-style:none}
-.plist>li{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.plist>li{display:grid;grid-template-columns:180px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
 .plist>li:first-child{border-top:0}
-.plist img{width:132px;aspect-ratio:2/1;object-fit:cover;border-radius:4px;border:1px solid var(--line);background:#0d1117}
+.plist img{width:180px;height:auto;aspect-ratio:2/1;object-fit:contain;border-radius:4px;border:1px solid var(--line);background:#0d1117}
 .plist .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:6px;background:var(--asphalt-2);border:1px solid var(--line);font-size:20px;color:var(--sodium)}
 .plist.compact>li{grid-template-columns:44px 1fr}
 .plist h4{font:800 17px/1.25 var(--display)}
@@ -228,7 +230,7 @@ body.no-webgl .hud{display:none}
   .panel{padding:22px 16px 24px;background:rgba(12,16,21,.88)}
   .sign{padding:12px 14px 10px;gap:10px}
   .plist>li{grid-template-columns:1fr}
-  .plist img{width:100%}
+  .plist img{width:100%;max-width:420px}
   .hud .opt{display:none}
 }
 </style>
@@ -295,7 +297,7 @@ body.no-webgl .hud{display:none}
     <div class="sign"><span class="exit">2</span><div><h2 data-i18n="sec_projects">Projekty</h2><small data-i18n="proj_sub">dva hlavné projekty a ďalšie</small></div></div>
     <!-- Vybrané projekty sú statické HTML (čitateľné aj bez JS); ostatné renderuje JS z poľa PROJECTS. -->
     <article class="feat">
-      <img src="assets/covers/lexinova.png" alt="Lexinova" loading="lazy" width="800" height="400">
+      <div class="media"><img src="assets/covers/lexinova.png" alt="Lexinova" loading="lazy" width="800" height="400"></div>
       <div class="in">
         <div class="badge" data-i18n="feat_badge">★ VYBRANÝ PROJEKT · V PRODUKCII</div>
         <h3>Lexinova</h3>
@@ -316,7 +318,7 @@ body.no-webgl .hud{display:none}
     </article>
     <!-- InfraDesk: interný nástroj — bez odkazu na kód a bez skutočných snímok (cover je schematická ilustrácia). -->
     <article class="feat">
-      <img src="assets/covers/infradesk.svg" alt="InfraDesk — schematic illustration" loading="lazy" width="800" height="400">
+      <div class="media"><img src="assets/covers/infradesk.svg" alt="InfraDesk — schematic illustration" loading="lazy" width="800" height="400"></div>
       <div class="in">
         <div class="badge" data-i18n="idf_badge">◆ INTERNÝ NÁSTROJ · DENNE V PREVÁDZKE</div>
         <h3>InfraDesk</h3>
