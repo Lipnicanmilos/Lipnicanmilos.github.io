@@ -76,6 +76,7 @@
   --display:'Overpass',system-ui,sans-serif;
   --body:'IBM Plex Sans',system-ui,sans-serif;
   --mono:'Overpass Mono',ui-monospace,monospace;
+  --r-panel:22px; --r-card:16px; --r-small:12px; --r-pill:999px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -85,8 +86,8 @@ body{color:var(--text);font:16px/1.65 var(--body);-webkit-font-smoothing:antiali
   background:radial-gradient(120% 55% at 70% 100%,#3a2a14 0%,transparent 60%),linear-gradient(#0a0e13,#0F1419) fixed}
 a{color:inherit}
 img{max-width:100%}
-:focus-visible{outline:2px solid var(--sodium);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--sodium);color:#1A1206;padding:10px 14px;border-radius:6px;font:600 14px/1 var(--display);text-decoration:none}
+:focus-visible{outline:2px solid var(--sodium);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--sodium);color:#1A1206;padding:10px 16px;border-radius:var(--r-pill);font:600 14px/1 var(--display);text-decoration:none}
 .skip:focus{top:12px}
 
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
@@ -97,28 +98,28 @@ img{max-width:100%}
 .mark{font:800 18px/1 var(--display);letter-spacing:.02em;text-decoration:none;padding-top:3px}
 .mark span{color:var(--sodium)}
 .exits{display:flex;gap:4px;margin-left:auto;list-style:none}
-.exits a{display:flex;align-items:center;gap:8px;padding:7px 10px 6px;border-radius:6px;text-decoration:none;font:600 13px/1 var(--display);color:var(--muted);transition:color .2s,background .2s}
+.exits a{display:flex;align-items:center;gap:8px;padding:7px 12px 6px 8px;border-radius:var(--r-pill);text-decoration:none;font:600 13px/1 var(--display);color:var(--muted);transition:color .2s,background .2s}
 .exits a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .exits a.on{color:#fff;background:var(--sign)}
-.exits b{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:3px;background:#fff;color:var(--sign);font:800 11px/1 var(--display);padding-top:2px}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:rgba(15,20,25,.6)}
-.lang button{border:0;background:transparent;color:var(--muted);padding:7px 10px 5px;font:600 12px/1 var(--display);cursor:pointer}
+.exits b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#fff;color:var(--sign);font:800 11px/1 var(--display);padding-top:2px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;background:rgba(15,20,25,.6)}
+.lang button{border:0;background:transparent;color:var(--muted);padding:7px 12px 5px;border-radius:var(--r-pill);font:600 12px/1 var(--display);cursor:pointer}
 .lang button:hover{color:var(--text)}
 .lang button.on{background:var(--sign);color:#fff}
-.cv{font:600 13px/1 var(--display);text-decoration:none;padding:8px 12px 6px;border:1px solid var(--line);border-radius:6px;background:rgba(15,20,25,.6);white-space:nowrap}
+.cv{font:600 13px/1 var(--display);text-decoration:none;padding:8px 14px 6px;border:1px solid var(--line);border-radius:var(--r-pill);background:rgba(15,20,25,.6);white-space:nowrap}
 .cv:hover{border-color:var(--sodium)}
 
 /* Úseky */
 main{position:relative;z-index:2}
 .stop{min-height:100vh;padding:18vh clamp(14px,6vw,96px) 16vh;display:flex;align-items:flex-start;scroll-margin-top:0}
-.panel{width:min(580px,100%);background:rgba(12,16,21,.8);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:28px 30px 30px;
+.panel{width:min(580px,100%);background:rgba(12,16,21,.8);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-panel);padding:28px 30px 30px;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .panel.wide{width:min(680px,100%)}
 
 /* Podpis: nadpisy sú diaľničné smerové tabule — rovnaké ako tabule na bránach v 3D */
-.sign{display:flex;align-items:center;gap:14px;background:var(--sign);color:#fff;border-radius:10px;padding:14px 20px 12px;margin:-2px 0 22px;
+.sign{display:flex;align-items:center;gap:14px;background:var(--sign);color:#fff;border-radius:var(--r-card);padding:14px 20px 12px;margin:-2px 0 22px;
   box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 6px #fff}
-.sign .exit{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:5px;background:#fff;color:var(--sign);font:800 18px/1 var(--display);padding-top:3px}
+.sign .exit{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;color:var(--sign);font:800 18px/1 var(--display);padding-top:3px}
 .sign h2,.sign .st{font:800 clamp(23px,3vw,31px)/1.05 var(--display);letter-spacing:.005em}
 .sign small{display:block;font:600 13px/1.3 var(--display);opacity:.86;margin-top:4px}
 .sign .arrow{margin-left:auto;font:800 26px/1 var(--display)}
@@ -129,7 +130,7 @@ main{position:relative;z-index:2}
 h1{font:800 clamp(42px,6vw,66px)/.98 var(--display);letter-spacing:-.01em;margin-bottom:18px}
 .lead{color:#CDD4DB;font-size:17px;margin-bottom:22px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--display);text-decoration:none;padding:12px 16px 10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--display);text-decoration:none;padding:12px 18px 10px;border-radius:var(--r-pill);border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
 .btn:hover{border-color:var(--muted)}
 .btn.go{background:var(--sodium);border-color:var(--sodium);color:#1A1206}
 .btn.go:hover{background:#FFB65C}
@@ -146,10 +147,10 @@ h1{font:800 clamp(42px,6vw,66px)/.98 var(--display);letter-spacing:-.01em;margin
 .proof{grid-column:2;font:400 12px/1.4 var(--mono);color:var(--muted)}
 
 /* Projekty */
-.feat{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px;background:var(--asphalt-2)}
+.feat{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;margin-bottom:14px;background:var(--asphalt-2)}
 /* Covery sú 2:1 a nesú názov projektu — nikdy ich neorezávať (height:auto prebije atribút height="400"). */
 .feat .media{padding:14px 14px 0}
-.feat img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:#0d1117;border-radius:6px;border:1px solid var(--line)}
+.feat img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:#0d1117;border-radius:var(--r-small);border:1px solid var(--line)}
 .feat .in{padding:16px 18px 18px}
 .badge{font:600 11px/1.3 var(--mono);letter-spacing:.1em;color:var(--sodium);margin-bottom:8px}
 .feat h3{font:800 23px/1.1 var(--display);margin-bottom:6px}
@@ -158,14 +159,14 @@ h1{font:800 clamp(42px,6vw,66px)/.98 var(--display);letter-spacing:-.01em;margin
 .feat ul{padding-left:18px;color:var(--soft);font-size:14.5px;margin-bottom:12px}
 .feat li{margin-bottom:4px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font:400 12px/1 var(--mono);padding:6px 8px 5px;border-radius:4px;background:rgba(76,141,246,.1);color:#AFC9F7;border:1px solid rgba(76,141,246,.22)}
+.tag{font:400 12px/1 var(--mono);padding:6px 10px 5px;border-radius:var(--r-pill);background:rgba(76,141,246,.1);color:#AFC9F7;border:1px solid rgba(76,141,246,.22)}
 .sub-head{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:26px 0 4px}
 .sub-note{font-size:14px;color:var(--muted);margin-bottom:6px}
 .plist{list-style:none}
 .plist>li{display:grid;grid-template-columns:180px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
 .plist>li:first-child{border-top:0}
-.plist img{width:180px;height:auto;aspect-ratio:2/1;object-fit:contain;border-radius:4px;border:1px solid var(--line);background:#0d1117}
-.plist .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:6px;background:var(--asphalt-2);border:1px solid var(--line);font-size:20px;color:var(--sodium)}
+.plist img{width:180px;height:auto;aspect-ratio:2/1;object-fit:contain;border-radius:var(--r-small);border:1px solid var(--line);background:#0d1117}
+.plist .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-small);background:var(--asphalt-2);border:1px solid var(--line);font-size:20px;color:var(--sodium)}
 .plist.compact>li{grid-template-columns:44px 1fr}
 .plist h4{font:800 17px/1.25 var(--display)}
 .plist .stack{font:400 12px/1.45 var(--mono);color:var(--muted);margin:3px 0 6px}
@@ -179,13 +180,13 @@ h1{font:800 clamp(42px,6vw,66px)/.98 var(--display);letter-spacing:-.01em;margin
 .road::before{content:"";position:absolute;left:30px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--muted) 0 10px,transparent 10px 20px)}
 .road>li{position:relative;margin-bottom:24px}
 .road>li:last-child{margin-bottom:0}
-.post{position:absolute;left:-76px;top:0;width:60px;text-align:center;background:#fff;color:#111;border-radius:3px;padding:6px 0 3px;font:800 13px/1 var(--display)}
+.post{position:absolute;left:-76px;top:0;width:60px;text-align:center;background:#fff;color:#111;border-radius:8px;overflow:hidden;padding:6px 0 3px;font:800 13px/1 var(--display)}
 .post::after{content:"";display:block;height:4px;margin-top:5px;background:var(--sodium)}
 .road h3{font:800 17px/1.3 var(--display)}
 .road .when{font:400 12px/1.4 var(--mono);color:var(--muted);margin:3px 0 6px}
 .road ul{padding-left:18px;color:var(--soft);font-size:14.5px}
 .road ul li{margin-bottom:3px}
-blockquote{margin-top:26px;padding:16px 18px;border-left:3px solid var(--sodium);background:rgba(244,163,64,.06);border-radius:0 6px 6px 0}
+blockquote{margin-top:26px;padding:16px 18px;border-left:3px solid var(--sodium);background:rgba(244,163,64,.06);border-radius:0 var(--r-card) var(--r-card) 0}
 blockquote p{font-style:italic;color:#D9DFE5;font-size:15px}
 blockquote footer{font:400 12px/1.6 var(--mono);color:var(--muted);margin-top:10px}
 blockquote footer a{color:var(--sodium)}
@@ -196,23 +197,23 @@ blockquote footer a{color:var(--sodium)}
 
 /* Vzdelanie */
 .edu{display:grid;gap:12px;margin-bottom:6px}
-.edu>div{padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--asphalt-2)}
+.edu>div{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--asphalt-2)}
 .edu h3{font:800 16px/1.3 var(--display)}
 .edu .meta{font:400 12px/1.4 var(--mono);color:var(--muted);margin:3px 0 4px}
 .edu p{font-size:14.5px;color:var(--soft)}
 .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.chips li{font-size:14px;padding:8px 12px 7px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.02)}
+.chips li{font-size:14px;padding:8px 14px 7px;border:1px solid var(--line);border-radius:var(--r-pill);background:rgba(255,255,255,.02)}
 
 /* Kontakt */
 .contact{display:grid;gap:10px}
-.contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font:600 16px/1.2 var(--display);word-break:break-all}
+.contact a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 12px;border:1px solid var(--line);border-radius:var(--r-card);text-decoration:none;font:600 16px/1.2 var(--display);word-break:break-all}
 .contact a:hover{border-color:var(--sodium)}
 .contact a span{font:400 12px/1 var(--mono);color:var(--muted);word-break:normal}
 .end{font:400 12px/1.7 var(--mono);color:var(--muted);margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 
 /* Telemetria — ako prevádzkový monitoring; ukazuje skutočný stav scény */
 .hud{position:fixed;left:clamp(14px,4vw,40px);bottom:16px;z-index:5;display:flex;font:400 12px/1 var(--mono);color:var(--muted);
-  background:rgba(10,14,19,.78);border:1px solid var(--line);border-radius:6px;overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  background:rgba(10,14,19,.78);border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hud span{padding:9px 12px 7px;border-right:1px solid var(--line);white-space:nowrap}
 .hud span:last-child{border:0}
 .hud b{color:var(--text);font-weight:600}
@@ -841,11 +842,11 @@ function signTexture(title, sub, exit) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 384;
   const g = c.getContext('2d');
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
-  g.fillStyle = '#0E6B45'; rr(0, 0, 1024, 384, 34); g.fill();
-  g.strokeStyle = '#fff'; g.lineWidth = 10; rr(18, 18, 988, 348, 24); g.stroke();
+  g.fillStyle = '#0E6B45'; rr(0, 0, 1024, 384, 56); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = 10; rr(18, 18, 988, 348, 42); g.stroke();
   let x = 64;
   if (exit) {
-    g.fillStyle = '#fff'; rr(64, 70, 110, 110, 14); g.fill();
+    g.fillStyle = '#fff'; rr(64, 70, 110, 110, 28); g.fill();
     g.fillStyle = '#0E6B45'; g.font = '800 84px Overpass'; g.textAlign = 'center'; g.fillText(exit, 119, 160);
     g.textAlign = 'left'; x = 210;
   }
@@ -896,6 +897,15 @@ const gantries = [];
 await Promise.allSettled([document.fonts.load('800 100px Overpass'), document.fonts.load('600 50px Overpass')]);
 const housing = new THREE.MeshStandardMaterial({ color: 0x2a3138, metalness: .4, roughness: .5 });
 const signBack = new THREE.MeshStandardMaterial({ color: 0x0b5a3a, roughness: .7 });
+/* zaoblená doska tabule (rohy sedia s textúrou) */
+const signShape = (() => {
+  const w = 7.6, h = 2.95, r = .42, x = -w / 2, y = -h / 2, sh = new THREE.Shape();
+  sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.quadraticCurveTo(x + w, y, x + w, y + r);
+  sh.lineTo(x + w, y + h - r); sh.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  sh.lineTo(x + r, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - r);
+  sh.lineTo(x, y + r); sh.quadraticCurveTo(x, y, x + r, y);
+  return new THREE.ExtrudeGeometry(sh, { depth: .18, bevelEnabled: false, curveSegments: 6 });
+})();
 sections.forEach((sec, i) => {
   const z = gantryZ[i], grp = new THREE.Group();
   const part = (w, h, d, x, y, zz, mat = steel) => { const o = new THREE.Mesh(box, mat); o.scale.set(w, h, d); o.position.set(x, y, zz); grp.add(o); return o; };
@@ -905,8 +915,8 @@ sections.forEach((sec, i) => {
   for (let k = 0; k < 9; k++) { const d = part(.08, 1.4, .08, 1.2 + k * .87, 7.75, .35); d.rotation.z = k % 2 ? .6 : -.6; }
   const led = new THREE.MeshBasicMaterial({ color: 0x4c8df6 });
   for (const lx of LANES_AWAY) { part(.7, .5, .9, lx, 6.75, 0, housing); part(.22, .1, .05, lx, 6.55, .46, led); }
-  part(7.6, 2.95, .18, 4.67, 9.95, .05, signBack);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 2.81), new THREE.MeshBasicMaterial({ color: new THREE.Color(.9, .9, .9) }));
+  const back = new THREE.Mesh(signShape, signBack); back.position.set(4.67, 9.95, -.04); grp.add(back);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 2.81), new THREE.MeshBasicMaterial({ color: new THREE.Color(.9, .9, .9), alphaTest: .5 }));
   face.position.set(4.67, 9.95, .15); grp.add(face);
   grp.position.z = z; scene.add(grp);
   gantries.push({ z, led, face, sec, flash: 0 });
