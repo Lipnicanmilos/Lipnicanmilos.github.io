@@ -244,9 +244,9 @@ body.no-webgl .hud{display:none}
   <a class="mark" href="#start" aria-label="Miloš Lipničan">M<span>L</span></a>
   <nav aria-label="Menu"><ul class="exits" id="exits">
     <li><a href="#offer"><b>1</b><span data-i18n="nav_offer">Čo ponúkam</span></a></li>
-    <li><a href="#projects"><b>2</b><span data-i18n="nav_projects">Projekty</span></a></li>
-    <li><a href="#exp"><b>3</b><span data-i18n="nav_exp">Prax</span></a></li>
-    <li><a href="#skills"><b>4</b><span data-i18n="nav_skills">Technológie</span></a></li>
+    <li><a href="#exp"><b>2</b><span data-i18n="nav_exp">Prax</span></a></li>
+    <li><a href="#skills"><b>3</b><span data-i18n="nav_skills">Technológie</span></a></li>
+    <li><a href="#projects"><b>4</b><span data-i18n="nav_projects">Projekty</span></a></li>
     <li><a href="#contact"><b>7</b><span data-i18n="nav_contact">Kontakt</span></a></li>
   </ul></nav>
   <div class="lang" role="group" aria-label="Jazyk / Language / Sprache">
@@ -293,9 +293,36 @@ body.no-webgl .hud{display:none}
   </div>
 </section>
 
-<section class="stop" id="projects" data-sign-key="nav_projects" data-sub="Lexinova · InfraDesk · MeteoDuo" data-exit="2">
+<section class="stop" id="exp" data-sign-key="nav_exp" data-sub="SkyToll · 2018 →" data-exit="2">
   <div class="panel wide">
-    <div class="sign"><span class="exit">2</span><div><h2 data-i18n="sec_projects">Projekty</h2><small data-i18n="proj_sub">dva hlavné projekty a ďalšie</small></div></div>
+    <div class="sign"><span class="exit">2</span><div><h2 data-i18n="sec_exp">Pracovné skúsenosti</h2><small data-i18n="exp_sub">jedna firma, tri úrovne zodpovednosti</small></div></div>
+    <ol class="road" id="timeline"></ol>
+    <blockquote>
+      <p data-i18n="ref_quote">„Má silné analytické myslenie, developerské zručnosti a prirodzenú snahu posúvať sa dopredu a učiť sa nové technológie a jazyky. Samostatne dokázal vytvárať komplexné webové aplikácie zjednodušujúce manuálne procesy, analýzu aj riešenie prevádzkových problémov.“</p>
+      <footer>— Radoslav Kováč · <span data-i18n="ref_role">vedúci Tímu aplikačnej podpory, SkyToll</span> · <a href="Referencia_SkyToll.pdf" download data-i18n="ref_pdf">celá referencia (PDF)</a></footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="stop" id="skills" data-sign-key="nav_skills" data-sub="Python · Oracle · FastAPI · LLM" data-exit="3">
+  <div class="panel">
+    <div class="sign"><span class="exit">3</span><div><h2 data-i18n="sec_skills">Technológie</h2><small data-i18n="skills_sub">čo reálne používam</small></div></div>
+    <div class="skills">
+      <div><h3 data-i18n="sk_lang">Jazyky &amp; frameworky</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL / PL/SQL</span><span class="tag">JavaScript</span><span class="tag">Perl</span><span class="tag">FastAPI</span><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Litestar</span></div></div>
+      <div><h3 data-i18n="sk_data">Databázy</h3><div class="tags"><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">SQLite</span><span class="tag">Supabase</span><span class="tag">DynamoDB</span></div></div>
+      <div><h3 data-i18n="sk_cloud">Cloud &amp; CI/CD</h3><div class="tags"><span class="tag">Google Cloud Run</span><span class="tag">Render</span><span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">ECR</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Linux</span><span class="tag">Git / GitHub</span></div></div>
+      <div><h3 data-i18n="sk_ops">Monitoring &amp; nástroje</h3><div class="tags"><span class="tag">Zabbix</span><span class="tag">Grafana</span><span class="tag">Jira</span><span class="tag">HPSM</span><span class="tag">ITIL 4</span></div></div>
+      <div><h3 data-i18n="sk_web">Frontend &amp; PWA</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">PWA / Service Worker</span></div></div>
+      <div><h3 data-i18n="sk_auto">Automatizácia &amp; integrácie</h3><div class="tags"><span class="tag">APScheduler</span><span class="tag">Playwright</span><span class="tag">JIRA API</span><span class="tag">SharePoint / Office365</span><span class="tag">Paramiko / SSH</span><span class="tag">ReportLab</span><span class="tag">pandas</span><span class="tag">openpyxl</span></div></div>
+      <div><h3 data-i18n="sk_ai">AI / LLM integrácia</h3><div class="tags"><span class="tag">Gemini API</span><span class="tag">Claude API</span><span class="tag">Groq</span><span class="tag">LLM log analysis</span><span class="tag">Whisper (speech-to-text)</span><span class="tag">Vision OCR</span><span class="tag">Vector DB</span><span class="tag">Claude Code (agentic development)</span></div></div>
+      <div><h3 data-i18n="sk_domain">Mýtna doména</h3><div class="tags"><span class="tag">EETS</span><span class="tag">Electronic tolling</span><span class="tag">Toll declarations</span><span class="tag">Rating &amp; billing</span><span class="tag">Whitelist / Blacklist</span><span class="tag">B2B XML interfaces</span><span class="tag">DWH ETL</span><span class="tag">Back-office</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="projects" data-sign-key="nav_projects" data-sub="Lexinova · InfraDesk · MeteoDuo" data-exit="4">
+  <div class="panel wide">
+    <div class="sign"><span class="exit">4</span><div><h2 data-i18n="sec_projects">Projekty</h2><small data-i18n="proj_sub">dva hlavné projekty a ďalšie</small></div></div>
     <!-- Vybrané projekty sú statické HTML (čitateľné aj bez JS); ostatné renderuje JS z poľa PROJECTS. -->
     <article class="feat">
       <div class="media"><img src="assets/covers/lexinova.png" alt="Lexinova" loading="lazy" width="800" height="400"></div>
@@ -339,33 +366,6 @@ body.no-webgl .hud{display:none}
   </div>
 </section>
 
-<section class="stop" id="exp" data-sign-key="nav_exp" data-sub="SkyToll · 2018 →" data-exit="3">
-  <div class="panel wide">
-    <div class="sign"><span class="exit">3</span><div><h2 data-i18n="sec_exp">Pracovné skúsenosti</h2><small data-i18n="exp_sub">jedna firma, tri úrovne zodpovednosti</small></div></div>
-    <ol class="road" id="timeline"></ol>
-    <blockquote>
-      <p data-i18n="ref_quote">„Má silné analytické myslenie, developerské zručnosti a prirodzenú snahu posúvať sa dopredu a učiť sa nové technológie a jazyky. Samostatne dokázal vytvárať komplexné webové aplikácie zjednodušujúce manuálne procesy, analýzu aj riešenie prevádzkových problémov.“</p>
-      <footer>— Radoslav Kováč · <span data-i18n="ref_role">vedúci Tímu aplikačnej podpory, SkyToll</span> · <a href="Referencia_SkyToll.pdf" download data-i18n="ref_pdf">celá referencia (PDF)</a></footer>
-    </blockquote>
-  </div>
-</section>
-
-<section class="stop" id="skills" data-sign-key="nav_skills" data-sub="Python · Oracle · FastAPI · LLM" data-exit="4">
-  <div class="panel">
-    <div class="sign"><span class="exit">4</span><div><h2 data-i18n="sec_skills">Technológie</h2><small data-i18n="skills_sub">čo reálne používam</small></div></div>
-    <div class="skills">
-      <div><h3 data-i18n="sk_lang">Jazyky &amp; frameworky</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL / PL/SQL</span><span class="tag">JavaScript</span><span class="tag">Perl</span><span class="tag">FastAPI</span><span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Litestar</span></div></div>
-      <div><h3 data-i18n="sk_data">Databázy</h3><div class="tags"><span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">SQLite</span><span class="tag">Supabase</span><span class="tag">DynamoDB</span></div></div>
-      <div><h3 data-i18n="sk_cloud">Cloud &amp; CI/CD</h3><div class="tags"><span class="tag">Google Cloud Run</span><span class="tag">Render</span><span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">ECR</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Linux</span><span class="tag">Git / GitHub</span></div></div>
-      <div><h3 data-i18n="sk_ops">Monitoring &amp; nástroje</h3><div class="tags"><span class="tag">Zabbix</span><span class="tag">Grafana</span><span class="tag">Jira</span><span class="tag">HPSM</span><span class="tag">ITIL 4</span></div></div>
-      <div><h3 data-i18n="sk_web">Frontend &amp; PWA</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">PWA / Service Worker</span></div></div>
-      <div><h3 data-i18n="sk_auto">Automatizácia &amp; integrácie</h3><div class="tags"><span class="tag">APScheduler</span><span class="tag">Playwright</span><span class="tag">JIRA API</span><span class="tag">SharePoint / Office365</span><span class="tag">Paramiko / SSH</span><span class="tag">ReportLab</span><span class="tag">pandas</span><span class="tag">openpyxl</span></div></div>
-      <div><h3 data-i18n="sk_ai">AI / LLM integrácia</h3><div class="tags"><span class="tag">Gemini API</span><span class="tag">Claude API</span><span class="tag">Groq</span><span class="tag">LLM log analysis</span><span class="tag">Whisper (speech-to-text)</span><span class="tag">Vision OCR</span><span class="tag">Vector DB</span><span class="tag">Claude Code (agentic development)</span></div></div>
-      <div><h3 data-i18n="sk_domain">Mýtna doména</h3><div class="tags"><span class="tag">EETS</span><span class="tag">Electronic tolling</span><span class="tag">Toll declarations</span><span class="tag">Rating &amp; billing</span><span class="tag">Whitelist / Blacklist</span><span class="tag">B2B XML interfaces</span><span class="tag">DWH ETL</span><span class="tag">Back-office</span></div></div>
-    </div>
-  </div>
-</section>
-
 <section class="stop" id="early-projects" data-sign-key="sec_more_work" data-sub="Flask · Django · HTML" data-exit="5">
   <div class="panel wide">
     <div class="sign"><span class="exit">5</span><div><h2 data-i18n="sec_more_work">Cvičné &amp; rané práce</h2><small data-i18n="early_sub">kde som začínal</small></div></div>
@@ -406,6 +406,7 @@ body.no-webgl .hud{display:none}
   <span>KM <b id="hudKm">0.0</b></span>
   <span class="opt"><span data-i18n="hud_sec" style="padding:0;border:0">ÚSEK</span> <b id="hudSec">Bratislava</b></span>
   <span><span data-i18n="hud_pass" style="padding:0;border:0">PREJAZDY</span> <b id="hudPass">0</b></span>
+  <span class="opt"><span data-i18n="hud_db" style="padding:0;border:0">ZÁPISY DO DB</span> <b id="hudDb">0</b></span>
   <span class="ok opt"><i></i><b data-i18n="hud_ok">PREVÁDZKA OK</b></span>
 </div>
 
@@ -678,15 +679,15 @@ var ADD = {
 sk:{ eyebrow:"km 0 · Bratislava · prevádzka 24/7", offer_sub:"šesť oblastí, v ktorých pracujem denne", proj_sub:"dva hlavné projekty a ďalšie",
   exp_sub:"jedna firma, tri úrovne zodpovednosti", skills_sub:"čo reálne používam", sec_more_work:"Cvičné & rané práce", early_sub:"kde som začínal",
   certs_head:"Certifikáty", contact_sub:"Otvorený novým príležitostiam", end_note:"Koniec úseku. Ďakujem za jazdu.",
-  hud_sec:"ÚSEK", hud_pass:"PREJAZDY", hud_ok:"PREVÁDZKA OK" },
+  hud_sec:"ÚSEK", hud_pass:"PREJAZDY", hud_db:"ZÁPISY DO DB", hud_ok:"PREVÁDZKA OK" },
 en:{ eyebrow:"km 0 · Bratislava · 24/7 operations", offer_sub:"six areas I work in every day", proj_sub:"two main projects and more",
   exp_sub:"one company, three levels of responsibility", skills_sub:"what I actually use", sec_more_work:"Learning & early work", early_sub:"where I started",
   certs_head:"Certificates", contact_sub:"Open to new opportunities", end_note:"End of the route. Thanks for the ride.",
-  hud_sec:"SECTION", hud_pass:"PASSES", hud_ok:"OPERATIONS OK" },
+  hud_sec:"SECTION", hud_pass:"PASSES", hud_db:"DB WRITES", hud_ok:"OPERATIONS OK" },
 de:{ eyebrow:"km 0 · Bratislava · Betrieb rund um die Uhr", offer_sub:"sechs Bereiche, in denen ich täglich arbeite", proj_sub:"zwei Hauptprojekte und mehr",
   exp_sub:"ein Unternehmen, drei Verantwortungsstufen", skills_sub:"was ich tatsächlich nutze", sec_more_work:"Lern- & frühe Arbeiten", early_sub:"wo ich angefangen habe",
   certs_head:"Zertifikate", contact_sub:"Offen für neue Möglichkeiten", end_note:"Ende der Strecke. Danke für die Fahrt.",
-  hud_sec:"ABSCHNITT", hud_pass:"DURCHFAHRTEN", hud_ok:"BETRIEB OK" }
+  hud_sec:"ABSCHNITT", hud_pass:"DURCHFAHRTEN", hud_db:"DB-EINTRÄGE", hud_ok:"BETRIEB OK" }
 };
 for (var l in ADD) for (var k in ADD[l]) I18N[l][k] = ADD[l][k];
 })();
@@ -766,7 +767,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
 const sections = [...document.querySelectorAll('.stop')];
 const exitLinks = [...document.querySelectorAll('#exits a')];
-const hudKm = document.getElementById('hudKm'), hudSec = document.getElementById('hudSec'), hudPass = document.getElementById('hudPass');
+const hudKm = document.getElementById('hudKm'), hudSec = document.getElementById('hudSec'), hudPass = document.getElementById('hudPass'), hudDb = document.getElementById('hudDb');
 const tr = () => window.I18N[window.lang] || window.I18N.sk;
 const signTitle = sec => sec.dataset.sign || tr()[sec.dataset.signKey] || '';
 const signSub = sec => sec.dataset.sub || tr()[sec.dataset.subKey] || '';
@@ -894,7 +895,7 @@ scene.add(poles, heads);
 
 /* --- Mýtne brány = úseky stránky --- */
 const gantries = [];
-await Promise.allSettled([document.fonts.load('800 100px Overpass'), document.fonts.load('600 50px Overpass')]);
+await Promise.allSettled([document.fonts.load('800 100px Overpass'), document.fonts.load('600 50px Overpass'), document.fonts.load('600 52px "Overpass Mono"')]);
 const housing = new THREE.MeshStandardMaterial({ color: 0x2a3138, metalness: .4, roughness: .5 });
 const signBack = new THREE.MeshStandardMaterial({ color: 0x0b5a3a, roughness: .7 });
 /* zaoblená doska tabule (rohy sedia s textúrou) */
@@ -971,19 +972,108 @@ for (let i = 0; i < N; i++) {
   vehicles.push(makeVehicle(away, lanes[Math.random() * 2 | 0], camera.position.z - Math.random() * 380 + 20));
 }
 
-/* --- Dátové pakety: prejazd pod bránou pošle záznam do backendu --- */
-const packets = [];
-const pktGeo = new THREE.SphereGeometry(.16, 10, 8);
-for (let i = 0; i < 60; i++) {
-  const mesh = new THREE.Mesh(pktGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, 2.0, 4.2), transparent: true }));
-  mesh.visible = false; scene.add(mesh);
-  packets.push({ mesh, v: new THREE.Vector3(), life: 0 });
+/* --- Satelitné mýto: GPS satelity → auto (palubná jednotka) → Python → databáza --- */
+function label(text, color) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const g = c.getContext('2d');
+  g.font = '600 52px "Overpass Mono", monospace';
+  const w = Math.min(500, g.measureText(text).width + 70);
+  g.fillStyle = 'rgba(6,8,11,.88)'; g.beginPath(); g.roundRect((512 - w) / 2, 22, w, 84, 42); g.fill();
+  g.strokeStyle = color; g.lineWidth = 4; g.stroke();
+  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 67);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, fog: false, transparent: true, depthWrite: false }));
+  sp.scale.set(8, 2, 1);
+  return sp;
 }
-let pktIdx = 0, passes = 0;
-function emit(x, z) {
+
+// Satelity — obiehajú vysoko nad cestou, idú s kamerou (sú „ďaleko“)
+const satBody = new THREE.MeshStandardMaterial({ color: 0xc9a75a, metalness: .8, roughness: .35, emissive: 0x3a2c10, fog: false });
+const satPanel = new THREE.MeshStandardMaterial({ color: 0x1b3a7a, metalness: .5, roughness: .4, emissive: 0x10285c, fog: false });
+const satellites = [];
+for (const [bx, by, bz, ph] of [[-34, 60, -150, 0], [16, 70, -175, 2.1], [56, 56, -140, 4.2]]) {
+  const g = new THREE.Group();
+  const part = (mat, w, h, d, x = 0, y = 0) => { const o = new THREE.Mesh(box, mat); o.scale.set(w, h, d); o.position.set(x, y, 0); g.add(o); return o; };
+  part(satBody, 2.4, 2.4, 3.4);
+  part(satBody, 1.6, .2, .2, -2); part(satBody, 1.6, .2, .2, 2);
+  part(satPanel, 7, .14, 2.6, -6.2); part(satPanel, 7, .14, 2.6, 6.2);
+  const dish = new THREE.Mesh(new THREE.ConeGeometry(1.2, .9, 18, 1, true), satBody);
+  dish.rotation.x = Math.PI; dish.position.y = -1.7; g.add(dish);
+  const led = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .5, .35), fog: false });
+  part(led, .4, .4, .4, 0, 1.45);
+  const tag = label('GPS', '#AFC9F7'); tag.position.set(0, 4.4, 0); tag.scale.set(5, 1.25, 1); g.add(tag);
+  g.scale.setScalar(1.6); g.rotation.z = (Math.random() - .5) * .4;
+  scene.add(g);
+  satellites.push({ g, bx, by, bz, ph, led });
+}
+
+// Backend: spracovanie v Pythone a zápis do databázy (vpravo nad cestou, ide s kamerou)
+const PY_OFF = new THREE.Vector3(16, 15, -52), DB_OFF = new THREE.Vector3(28, 10, -64);
+const backend = new THREE.Group(); scene.add(backend);
+const pyGroup = new THREE.Group(); pyGroup.position.copy(PY_OFF); backend.add(pyGroup);
+const hexGeo = new THREE.CylinderGeometry(2.6, 2.6, 3.2, 6);
+pyGroup.add(new THREE.Mesh(hexGeo, new THREE.MeshStandardMaterial({ color: 0x0f1a2b, metalness: .6, roughness: .35, transparent: true, opacity: .6, fog: false })));
+const pyEdgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(.6, 1.1, 2.4), fog: false });
+pyGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(hexGeo), pyEdgeMat));
+const pyCore = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.0, .45), fog: false }));
+pyGroup.add(pyCore);
+const pyTag = label('PYTHON', '#FFD43B'); pyTag.position.set(0, 3.7, 0); pyGroup.add(pyTag);
+
+const dbGroup = new THREE.Group(); dbGroup.position.copy(DB_OFF); backend.add(dbGroup);
+const diskGeo = new THREE.CylinderGeometry(2.6, 2.6, 1, 40);
+const diskMat = new THREE.MeshStandardMaterial({ color: 0x16202c, metalness: .7, roughness: .3, emissive: 0x0a1018, fog: false });
+const ringGeo = new THREE.TorusGeometry(2.62, .07, 6, 64);
+const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(.45, .8, 1.9), fog: false });
+for (let k = 0; k < 3; k++) {
+  const d = new THREE.Mesh(diskGeo, diskMat); d.position.y = k * 1.35; dbGroup.add(d);
+  for (const yy of [-.5, .5]) { const r = new THREE.Mesh(ringGeo, ringMat); r.rotation.x = Math.PI / 2; r.position.y = k * 1.35 + yy; dbGroup.add(r); }
+}
+const dbTag = label('DATABASE', '#F4A340'); dbTag.position.set(0, 5.3, 0); dbGroup.add(dbTag);
+const link = new THREE.Line(new THREE.BufferGeometry().setFromPoints([PY_OFF, DB_OFF.clone().setY(DB_OFF.y + 1.35)]),
+  new THREE.LineDashedMaterial({ color: 0x4a5d75, dashSize: .6, gapSize: .5, fog: false }));
+link.computeLineDistances(); backend.add(link);
+let pyFlash = 0, dbFlash = 0;
+
+// Dátové pakety letia po oblúku: modré = surový záznam (auto / brána → Python), jantárové = spracovaný zápis (Python → DB)
+const packets = [];
+const pktGeo = new THREE.SphereGeometry(.2, 10, 8);
+for (let i = 0; i < 90; i++) {
+  const mesh = new THREE.Mesh(pktGeo, new THREE.MeshBasicMaterial({ fog: false }));
+  mesh.visible = false; scene.add(mesh);
+  packets.push({ mesh, a: new THREE.Vector3(), t: 1, dur: 1, target: 'py' });
+}
+const C_RAW = new THREE.Color(1.1, 2.0, 4.2), C_DB = new THREE.Color(4.2, 2.4, .8);
+let pktIdx = 0, passes = 0, writes = 0;
+function send(from, target) {
   const pk = packets[pktIdx++ % packets.length];
-  pk.mesh.position.set(x, 6.6, z); pk.v.set(-2 - Math.random() * 3, 7 + Math.random() * 4, -1 - Math.random() * 3);
-  pk.life = 1; pk.mesh.visible = true;
+  pk.a.copy(from); pk.target = target; pk.t = 0;
+  pk.dur = target === 'py' ? 1.5 + Math.random() * .6 : .9;
+  pk.mesh.material.color.copy(target === 'py' ? C_RAW : C_DB);
+  pk.mesh.visible = true;
+}
+const targetPos = (target, out) => out.copy(target === 'py' ? PY_OFF : DB_OFF).add(backend.position);
+
+// GPS lúče: satelit zameria auto, pod autom sa rozbehne kruh a palubná jednotka pošle polohu
+const BEAM = new THREE.Color(.8, 1.6, 3.2);
+const beams = [];
+for (let i = 0; i < 6; i++) {
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+    new THREE.LineBasicMaterial({ color: BEAM, transparent: true, fog: false }));
+  line.visible = false; line.frustumCulled = false; scene.add(line);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.3, 1.65, 40),
+    new THREE.MeshBasicMaterial({ color: BEAM, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  ring.rotation.x = -Math.PI / 2; ring.visible = false; scene.add(ring);
+  beams.push({ line, ring, sat: null, veh: null, life: 0, sent: false });
+}
+let beamTimer = 0;
+const vTmp = new THREE.Vector3();
+function startBeam(cz) {
+  const beam = beams.find(b => b.life <= 0); if (!beam) return;
+  const cands = vehicles.filter(v => v.g.position.z < cz - 12 && v.g.position.z > cz - 170 && !beams.some(b => b.life > 0 && b.veh === v));
+  if (!cands.length) return;
+  beam.veh = cands[Math.random() * cands.length | 0];
+  beam.sat = satellites[Math.random() * satellites.length | 0];
+  beam.life = 1; beam.sent = false; beam.line.visible = beam.ring.visible = true;
 }
 
 /* --- Post-processing (bloom len na desktope) --- */
@@ -1026,7 +1116,7 @@ addEventListener('resize', () => {
 
 /* --- Slučka --- */
 const clock = new THREE.Clock();
-const look = new THREE.Vector3();
+const look = new THREE.Vector3(), pB = new THREE.Vector3(), pC = new THREE.Vector3();
 camera.position.z = targetZ();
 function frame() {
   const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
@@ -1044,18 +1134,57 @@ function frame() {
     v.g.position.z += (v.away ? -1 : 1) * v.speed * dt;
     const z = v.g.position.z;
     if (v.away) {
-      for (const gt of gantries) if (prev > gt.z && z <= gt.z) { gt.flash = 1; emit(v.lane, gt.z); hudPass.textContent = ++passes; }
+      for (const gt of gantries) if (prev > gt.z && z <= gt.z) { gt.flash = 1; send(vTmp.set(v.lane, 6.6, gt.z), 'py'); hudPass.textContent = ++passes; }
       if (z < cz - 420) v.g.position.z = cz + 25 + Math.random() * 30;
     } else if (z > cz + 25) v.g.position.z = cz - 380 - Math.random() * 60;
   }
   for (const gt of gantries) { gt.flash = Math.max(0, gt.flash - dt * 2.5); gt.led.color.setRGB(.3 + gt.flash * 1.5, .55 + gt.flash * 2.5, .96 + gt.flash * 5); }
-  for (const pk of packets) {
-    if (pk.life <= 0) continue;
-    pk.life -= dt * .45; pk.v.y += dt * 4;
-    pk.mesh.position.addScaledVector(pk.v, dt);
-    pk.mesh.material.opacity = Math.max(0, pk.life);
-    if (pk.life <= 0) pk.mesh.visible = false;
+  // satelity obiehajú
+  const st = REDUCED ? 0 : t;
+  for (const sa of satellites) {
+    sa.g.position.set(sa.bx + Math.sin(st * .05 + sa.ph) * 24, sa.by + Math.cos(st * .07 + sa.ph) * 3, cz + sa.bz);
+    sa.g.rotation.y = st * .12 + sa.ph;
+    sa.led.color.setRGB(((st * 1.3 + sa.ph) % 1) < .12 ? 6 : .6, .5, .35);
   }
+  backend.position.z = cz;
+  if (!REDUCED) {
+    // GPS lúče
+    beamTimer -= dt;
+    if (beamTimer <= 0) { startBeam(cz); beamTimer = .45 + Math.random() * .35; }
+    for (const b of beams) {
+      if (b.life <= 0) continue;
+      b.life -= dt * .85;
+      const pos = b.line.geometry.attributes.position;
+      vTmp.copy(b.veh.g.position).setY(2.2);
+      pos.setXYZ(0, b.sat.g.position.x, b.sat.g.position.y - 2.5, b.sat.g.position.z);
+      pos.setXYZ(1, vTmp.x, vTmp.y, vTmp.z); pos.needsUpdate = true;
+      b.line.material.opacity = Math.min(1, b.life * 1.6);
+      b.ring.position.set(vTmp.x, .06, vTmp.z);
+      b.ring.scale.setScalar(1 + (1 - b.life) * 1.6);
+      b.ring.material.opacity = Math.max(0, b.life) * .9;
+      if (!b.sent && b.life < .55) { b.sent = true; send(vTmp, 'py'); }
+      if (b.life <= 0) b.line.visible = b.ring.visible = false;
+    }
+    // pakety po oblúku
+    for (const pk of packets) {
+      if (pk.t >= 1) continue;
+      pk.t = Math.min(1, pk.t + dt / pk.dur);
+      targetPos(pk.target, pB);
+      pC.addVectors(pk.a, pB).multiplyScalar(.5); pC.y += pk.target === 'py' ? 9 : 3;
+      const u = pk.t, iu = 1 - u;
+      pk.mesh.position.set(0, 0, 0).addScaledVector(pk.a, iu * iu).addScaledVector(pC, 2 * iu * u).addScaledVector(pB, u * u);
+      if (pk.t >= 1) {
+        pk.mesh.visible = false;
+        if (pk.target === 'py') { pyFlash = 1; send(pB, 'db'); }          // Python záznam spracuje a zapíše
+        else { dbFlash = 1; hudDb.textContent = ++writes; }
+      }
+    }
+  }
+  pyFlash = Math.max(0, pyFlash - dt * 2.2); dbFlash = Math.max(0, dbFlash - dt * 2);
+  pyCore.rotation.y += dt * .8; pyCore.rotation.x += dt * .3;
+  pyCore.scale.setScalar(1 + pyFlash * .45);
+  pyEdgeMat.color.setRGB(.6 + pyFlash * 2, 1.1 + pyFlash * 2, 2.4 + pyFlash * 2);
+  ringMat.color.setRGB(.45 + dbFlash * 3.8, .8 + dbFlash * 1.6, 1.9 - dbFlash * 1.2);
   hudKm.textContent = Math.max(0, (gantryZ[0] + CAM_BACK - cz) / 100).toFixed(1);
   composer ? composer.render() : renderer.render(scene, camera);
   requestAnimationFrame(frame);
