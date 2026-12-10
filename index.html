@@ -102,18 +102,18 @@ img{max-width:100%}
 .exits a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .exits a.on{color:#fff;background:var(--sign)}
 .exits b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:#fff;color:var(--sign);font:800 11px/1 var(--display);padding-top:2px}
-.lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;background:rgba(15,20,25,.6)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;background:#06080B}
 .lang button{border:0;background:transparent;color:var(--muted);padding:7px 12px 5px;border-radius:var(--r-pill);font:600 12px/1 var(--display);cursor:pointer}
 .lang button:hover{color:var(--text)}
 .lang button.on{background:var(--sign);color:#fff}
-.cv{font:600 13px/1 var(--display);text-decoration:none;padding:8px 14px 6px;border:1px solid var(--line);border-radius:var(--r-pill);background:rgba(15,20,25,.6);white-space:nowrap}
+.cv{font:600 13px/1 var(--display);text-decoration:none;padding:8px 14px 6px;border:1px solid var(--line);border-radius:var(--r-pill);background:#06080B;white-space:nowrap}
 .cv:hover{border-color:var(--sodium)}
 
 /* Úseky */
 main{position:relative;z-index:2}
 .stop{min-height:100vh;padding:18vh clamp(14px,6vw,96px) 16vh;display:flex;align-items:flex-start;scroll-margin-top:0}
-.panel{width:min(580px,100%);background:rgba(12,16,21,.8);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-panel);padding:28px 30px 30px;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel{width:min(580px,100%);background:#06080B;border:1px solid rgba(255,255,255,.08);border-radius:var(--r-panel);padding:28px 30px 30px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55)}   /* plné čierne pozadie — 3D scéna cez text nepresvitá */
 .panel.wide{width:min(680px,100%)}
 
 /* Podpis: nadpisy sú diaľničné smerové tabule — rovnaké ako tabule na bránach v 3D */
@@ -213,7 +213,7 @@ blockquote footer a{color:var(--sodium)}
 
 /* Telemetria — ako prevádzkový monitoring; ukazuje skutočný stav scény */
 .hud{position:fixed;left:clamp(14px,4vw,40px);bottom:16px;z-index:5;display:flex;font:400 12px/1 var(--mono);color:var(--muted);
-  background:rgba(10,14,19,.78);border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  background:#06080B;border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden}
 .hud span{padding:9px 12px 7px;border-right:1px solid var(--line);white-space:nowrap}
 .hud span:last-child{border:0}
 .hud b{color:var(--text);font-weight:600}
@@ -228,7 +228,7 @@ body.no-webgl .hud{display:none}
   .top{gap:10px}
   .cv .lbl{display:none}
   .stop{padding:13vh 12px 12vh}
-  .panel{padding:22px 16px 24px;background:rgba(12,16,21,.88)}
+  .panel{padding:22px 16px 24px}
   .sign{padding:12px 14px 10px;gap:10px}
   .plist>li{grid-template-columns:1fr}
   .plist img{width:100%;max-width:420px}
