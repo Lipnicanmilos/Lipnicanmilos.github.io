@@ -762,6 +762,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
@@ -943,34 +945,227 @@ drawSigns();
   scene.add(camera);
 }
 
-/* --- Vozidlá --- */
-const COLORS = [0x2b3440, 0x3c1f22, 0x1f2c3d, 0x444b52, 0x5b5f63, 0x1d2a24, 0x6b6e70];
-const headMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 4.6, 3.8) });
-const tailMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .25, .2) });
-const beamMat = new THREE.MeshBasicMaterial({ map: GLOW, color: 0xffe2b0, transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false });
-const beamGeo = new THREE.PlaneGeometry(1, 1);
-const vehicles = [];
-function makeVehicle(away, lane, z) {
-  const truck = Math.random() < .28, L = truck ? 11 : 4.3, W = truck ? 2.5 : 1.85, H = truck ? 3.4 : 1.3;
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(box, new THREE.MeshStandardMaterial({ color: COLORS[Math.random() * COLORS.length | 0], metalness: .6, roughness: .4 }));
-  body.scale.set(W, H, L); body.position.y = H / 2 + .35; g.add(body);
-  if (!truck) { const cab = new THREE.Mesh(box, body.material); cab.scale.set(W * .86, .55, L * .5); cab.position.set(0, H + .6, .2); g.add(cab); }
-  for (const sx of [-1, 1]) {
-    const h = new THREE.Mesh(box, headMat); h.scale.set(.32, .14, .05); h.position.set(sx * (W / 2 - .3), .85, -L / 2 - .03); g.add(h);
-    const t = new THREE.Mesh(box, tailMat); t.scale.set(.32, .14, .05); t.position.set(sx * (W / 2 - .3), .9, L / 2 + .03); g.add(t);
+/* --- Vozidlá: autá (sedan, hatchback, SUV) a ťahače s návesmi --- */
+// Nočné okolie na odlesky laku a skiel (tmavá obloha, jantárový horizont, lampy)
+{
+  const envScene = new THREE.Scene();
+  envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    vertexShader: 'varying vec3 vp; void main(){ vp = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'varying vec3 vp; void main(){ float h = normalize(vp).y; vec3 top = vec3(.03,.04,.07), hor = vec3(.5,.28,.1), gr = vec3(.03);' +
+      ' vec3 c = h > 0. ? mix(hor, top, smoothstep(0., .35, h)) : mix(hor * .35, gr, smoothstep(0., .2, -h)); gl_FragColor = vec4(c, 1.); }'
+  })));
+  for (let i = 0; i < 10; i++) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(2.2, .5, 2.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 4, 1.6) }));
+    const a = i / 10 * Math.PI * 2; m.position.set(Math.cos(a) * 22, 15, Math.sin(a) * 22); envScene.add(m);
   }
-  const beam = new THREE.Mesh(beamGeo, beamMat); beam.rotation.x = -Math.PI / 2; beam.scale.set(3.6, 9, 1); beam.position.set(0, .04, -L / 2 - 4.5); g.add(beam);
-  if (!away) g.rotation.y = Math.PI;
-  g.position.set(lane, 0, z);
-  scene.add(g);
-  return { g, away, lane, speed: (away ? 1 : 1.15) * (truck ? 18 : 26 + Math.random() * 12) };
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, .02).texture;
+  scene.environmentIntensity = .6;
 }
-const N = MOBILE ? 14 : 26;
-for (let i = 0; i < N; i++) {
-  const away = i % 2 === 0, lanes = away ? LANES_AWAY : LANES_ONCOMING;
-  vehicles.push(makeVehicle(away, lanes[Math.random() * 2 | 0], camera.position.z - Math.random() * 380 + 20));
+
+const headMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 4.6, 3.8) });
+const drlMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.9, 3.4) });
+const tailMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .25, .2) });
+const amberMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(4.5, 2.2, .35) });
+const plateMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(.55, .57, .6) });
+const tapeRed = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, .12, .1) });
+const tapeYel = new THREE.MeshBasicMaterial({ color: new THREE.Color(.75, .58, .17) });
+const glassMat = new THREE.MeshStandardMaterial({ color: 0x03060a, metalness: .3, roughness: .06, envMapIntensity: .7 });
+const tireMat = new THREE.MeshStandardMaterial({ color: 0x111214, roughness: .9 });
+const rimMat = new THREE.MeshStandardMaterial({ color: 0xb8bec6, metalness: 1, roughness: .3 });
+const plastic = new THREE.MeshStandardMaterial({ color: 0x15181b, roughness: .7 });
+const chrome = new THREE.MeshStandardMaterial({ color: 0xdfe5ea, metalness: 1, roughness: .15 });
+const beamMat = new THREE.MeshBasicMaterial({ map: GLOW, color: 0xffe2b0, transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false });
+const beamGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+const paintCache = new Map();
+const paintMat = hex => paintCache.get(hex) || paintCache.set(hex,
+  new THREE.MeshPhysicalMaterial({ color: hex, metalness: .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .08 })).get(hex);
+
+// Šablóna vozidla sa „upečie“: všetky diely s rovnakým materiálom sa zlúčia do jednej geometrie (málo draw callov)
+function bake(group) {
+  group.updateMatrixWorld(true);
+  const byMat = new Map();
+  group.traverse(o => {
+    if (!o.isMesh) return;
+    let geo = o.geometry.clone().applyMatrix4(o.matrixWorld);
+    if (geo.index) geo = geo.toNonIndexed();
+    for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(k)) geo.deleteAttribute(k);
+    if (!byMat.has(o.material)) byMat.set(o.material, []);
+    byMat.get(o.material).push(geo);
+  });
+  const out = new THREE.Group();
+  for (const [mat, geos] of byMat) out.add(new THREE.Mesh(mergeGeometries(geos), mat));
+  return out;
 }
+function parts(g) {
+  return (geo, mat, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1) => {
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); g.add(m); return m;
+  };
+}
+function wheel(add, x, y, z, r, w) {
+  add(new THREE.CylinderGeometry(r, r, w, 22).rotateZ(Math.PI / 2), tireMat, x, y, z);
+  add(new THREE.CylinderGeometry(r * .6, r * .6, w + .02, 16).rotateZ(Math.PI / 2), rimMat, x, y, z);
+}
+
+// Osobné autá: bočný profil (u = od predku, v = výška) vytiahnutý do šírky so zaoblenými hranami
+const CAR_TYPES = {
+  sedan: { L: 4.6, W: 1.82, clr: .3, belt: .98, roof: 1.42, hood: 1.55, ws: 1.5, rf: 2.35, rr: 3.3, rw: 3.95, nose: .78, r: .34, ax: [.95, 3.6] },
+  hatch: { L: 4.15, W: 1.78, clr: .3, belt: .97, roof: 1.46, hood: 1.3, ws: 1.25, rf: 2.05, rr: 3.5, rw: 4.02, nose: .8, r: .33, ax: [.85, 3.3] },
+  suv: { L: 4.7, W: 1.92, clr: .4, belt: 1.18, roof: 1.78, hood: 1.45, ws: 1.4, rf: 2.2, rr: 4.15, rw: 4.55, nose: 1.02, r: .4, ax: [1.0, 3.7] },
+};
+function carBodyShape(o) {
+  const { L, clr, belt, hood, nose } = o, s = new THREE.Shape();
+  s.moveTo(.25, clr); s.lineTo(L - .25, clr);
+  s.quadraticCurveTo(L, clr, L, clr + .25); s.lineTo(L, belt - .14);
+  s.quadraticCurveTo(L, belt, L - .3, belt); s.lineTo(hood, belt);
+  s.quadraticCurveTo(hood * .4, belt - .03, .25, nose);
+  s.quadraticCurveTo(0, nose - .03, 0, nose - .18); s.lineTo(0, clr + .25);
+  s.quadraticCurveTo(0, clr, .25, clr);
+  return s;
+}
+function carGlassShape(o) {
+  const { belt, roof, ws, rf, rr, rw } = o, s = new THREE.Shape();
+  s.moveTo(ws, belt - .03); s.quadraticCurveTo(rf - .2, roof - .03, rf, roof);
+  s.lineTo(rr, roof); s.quadraticCurveTo(rr + .25, roof - .03, rw, belt - .03); s.lineTo(ws, belt - .03);
+  return s;
+}
+function extrudeAlong(shape, width, bevel, L) {
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: width - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 10 });
+  geo.translate(0, 0, -(width - 2 * bevel) / 2);
+  geo.rotateY(-Math.PI / 2);          // profil ide po dĺžke auta, predok smeruje k -z
+  geo.translate(0, 0, -L / 2);
+  return geo;
+}
+function buildCar(type, color) {
+  const o = CAR_TYPES[type], { L, W, r } = o, g = new THREE.Group(), add = parts(g), paint = paintMat(color);
+  const zU = u => -L / 2 + u, mid = zU((o.rf + o.rr) / 2);
+  add(extrudeAlong(carBodyShape(o), W, .06, L), paint);
+  add(extrudeAlong(carGlassShape(o), W * .86, .04, L), glassMat);
+  add(box, paint, 0, o.roof + .03, mid, W * .8, .06, o.rr - o.rf);                    // strecha
+  add(box, paint, 0, (o.belt + o.roof) / 2, mid, W * .86 + .03, o.roof - o.belt, .12); // stredný stĺpik
+  for (const s of [-1, 1]) {
+    add(box, paint, s * (W / 2 + .06), o.belt + .06, zU(o.ws + .15), .12, .12, .2);    // zrkadlá
+    add(box, headMat, s * (W / 2 - .33), o.nose - .12, -L / 2, .42, .1, .1);           // svetlomety
+    add(box, tailMat, s * (W / 2 - .3), o.belt - .12, L / 2 + .05, .44, .1, .08);      // zadné svetlá
+    for (const u of o.ax) wheel(add, s * (W / 2 - .12), r, zU(u), r, .26);
+  }
+  add(box, drlMat, 0, o.nose - .2, -L / 2 - .05, W * .55, .03, .05);                   // denné svetlá
+  if (color % 2) add(box, tailMat, 0, o.belt - .12, L / 2 + .06, W * .5, .03, .06);   // svetelná lišta vzadu
+  add(box, plastic, 0, o.clr + .12, -L / 2 + .04, W * .98, .2, .16);                    // nárazníky
+  add(box, plastic, 0, o.clr + .12, L / 2 - .04, W * .98, .2, .16);
+  add(box, plateMat, 0, o.clr + .32, -L / 2 - .06, .52, .12, .03);                      // ŠPZ
+  add(box, plateMat, 0, o.clr + .32, L / 2 + .07, .52, .12, .03);
+  add(beamGeo, beamMat, 0, .04, -L / 2 - 4.5, 3.6, 1, 9);                               // svetlo na ceste
+  return { group: bake(g), L };
+}
+
+// Ťahač (kabína nad motorom) s plachtovým návesom
+const trailerMats = new Map();
+function trailerMat(hex) {
+  if (trailerMats.has(hex)) return trailerMats.get(hex);
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = new THREE.Color(hex).getStyle(); g.fillRect(0, 0, 1024, 256);
+  for (let x = 0; x < 1024; x += 42) {        // záhyby plachty
+    const gr = g.createLinearGradient(x, 0, x + 42, 0);
+    gr.addColorStop(0, 'rgba(0,0,0,.18)'); gr.addColorStop(.5, 'rgba(255,255,255,.07)'); gr.addColorStop(1, 'rgba(0,0,0,.18)');
+    g.fillStyle = gr; g.fillRect(x, 0, 42, 256);
+  }
+  g.fillStyle = 'rgba(0,0,0,.35)'; for (let x = 21; x < 1024; x += 84) g.fillRect(x - 2, 20, 4, 220);   // popruhy
+  g.fillStyle = 'rgba(20,24,28,.85)'; g.fillRect(0, 0, 1024, 16); g.fillRect(0, 236, 1024, 20);       // rám
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: .75, metalness: .1 });
+  trailerMats.set(hex, m);
+  return m;
+}
+function buildSemi(cabColor, trailerColor) {
+  const LT = 16.6, zf = -LT / 2, g = new THREE.Group(), add = parts(g), paint = paintMat(cabColor);
+  // kabína
+  add(new RoundedBoxGeometry(2.5, 2.75, 2.3, 4, .2), paint, 0, 2.55, zf + 1.15);
+  add(new RoundedBoxGeometry(2.4, .7, 1.7, 3, .18), paint, 0, 4.1, zf + 1.45).rotation.x = -.2;   // strešný spojler
+  add(new THREE.PlaneGeometry(2.15, 1.05).rotateY(Math.PI), glassMat, 0, 3.3, zf - .012);           // čelné sklo
+  add(box, plastic, 0, 2.05, zf - .01, 1.7, .8, .06);                                               // maska
+  for (let k = 0; k < 4; k++) add(box, chrome, 0, 1.78 + k * .18, zf - .04, 1.55, .05, .05);
+  add(box, plastic, 0, 1.2, zf + .1, 2.5, .5, .35);                                                 // nárazník
+  for (let k = 0; k < 5; k++) add(box, amberMat, -.8 + k * .4, 3.97, zf + .15, .14, .08, .08);     // obrysové svetlá na streche
+  for (const s of [-1, 1]) {
+    add(box, headMat, s * .92, 1.28, zf - .08, .5, .16, .08);
+    add(box, drlMat, s * .92, 1.42, zf - .08, .5, .03, .06);
+    add(new THREE.PlaneGeometry(1, .85).rotateY(s * Math.PI / 2), glassMat, s * 1.255, 3.2, zf + .75);   // bočné okná
+    add(box, plastic, s * 1.4, 3.35, zf + .15, .4, .05, .05);                                       // zrkadlá
+    add(box, plastic, s * 1.6, 3.05, zf + .15, .1, .55, .25);
+    add(box, plastic, s * 1.2, 1.5, zf + .9, .2, .08, .5);                                          // schodík
+    add(new THREE.CylinderGeometry(.32, .32, 1.3, 16).rotateX(Math.PI / 2), chrome, s * 1.0, .95, zf + 3.0);   // nádrže
+    wheel(add, s * 1.08, .52, zf + 1.35, .52, .34);
+    wheel(add, s * .98, .52, zf + 4.4, .52, .6);
+    wheel(add, s * .98, .52, zf + 5.7, .52, .6);
+  }
+  add(box, plastic, 0, .98, zf + 3.2, 1.0, .45, 6.2);    // rám
+  add(box, plastic, 0, 1.25, zf + 4.9, 1.6, .15, 1.3);   // točnica
+  add(box, plastic, 0, 1.15, zf + 5.05, 2.5, .08, 2.4);  // blatníky
+  // náves
+  const tz0 = zf + 2.95, tc = tz0 + 6.8, zb = tz0 + 13.6;
+  add(new RoundedBoxGeometry(2.55, 2.85, 13.6, 2, .08), trailerMat(trailerColor), 0, 2.8, tc);
+  add(box, plastic, 0, 1.2, tc, 1.1, .3, 13);
+  for (const s of [-1, 1]) {
+    add(box, plastic, s * .9, .85, tz0 + 2.3, .12, .95, .12);                         // podpery
+    for (const d of [1.5, 2.8, 4.1]) wheel(add, s * .98, .48, zb - d, .48, .6);
+    add(box, tapeYel, s * 1.285, 1.5, tc, .02, .06, 13.2);                             // bočný reflexný pás
+    for (let k = 0; k < 5; k++) add(box, amberMat, s * 1.29, 1.32, tz0 + 1.5 + k * 2.6, .03, .08, .12);   // bočné obrysové svetlá
+    add(box, tailMat, s * .95, 1.15, zb + .02, .4, .14, .06);                          // zadné svetlá
+    add(box, tapeRed, s * 1.24, 2.8, zb + .02, .05, 2.7, .02);                         // zadný obrys
+    add(box, plastic, s * .7, .95, zb - .15, .1, .6, .1);
+  }
+  add(box, tapeRed, 0, 4.15, zb + .02, 2.45, .05, .02);
+  add(box, plastic, 0, 2.8, zb + .01, .04, 2.6, .02);     // deliaca čiara dverí
+  add(box, plastic, 0, .62, zb - .15, 2.35, .14, .14);    // zábrana proti podbehnutiu
+  add(box, plastic, 0, 1.15, zb - .05, 2.5, .22, .12);    // svetelná rampa
+  add(box, plateMat, 0, 1.15, zb + .02, .52, .12, .03);
+  add(beamGeo, beamMat, 0, .04, zf - 6, 4.4, 1, 12);
+  return { group: bake(g), L: LT };
+}
+
+const CAR_COLORS = [0xe9ebee, 0xb4b9bf, 0x8f1d26, 0x23458f, 0x17191c, 0x2d4c3b, 0x6d7177, 0x9b6b2c];
+const SEMIS = [[0xeceff2, 0xd5dadf], [0x8e1b22, 0xeceff2], [0x1f4080, 0x274a8a], [0x2a2d31, 0x3d6a4a]];
+const CAR_KINDS = Object.keys(CAR_TYPES);
+const tplCache = new Map();
+function template(kind, variant) {
+  const key = kind + '|' + variant;
+  if (!tplCache.has(key)) tplCache.set(key, kind === 'semi' ? buildSemi(...SEMIS[variant]) : buildCar(kind, variant));
+  return tplCache.get(key);
+}
+const pick = a => a[Math.random() * a.length | 0];
+
+// Pruhy: každý má vlastnú rýchlosť, takže sa vozidlá v pruhu nikdy neprekrývajú.
+// Pravé pruhy: ťahač, auto, ťahač, auto… ľavé (rýchlejšie) pruhy: autá, ktoré ťahače predbiehajú.
+const LOOP = 470, BACK = 45;
+const LANES = [
+  { x: LANES_AWAY[1], away: true, speed: 20, alt: true }, { x: LANES_AWAY[0], away: true, speed: 31, alt: false },
+  { x: LANES_ONCOMING[1], away: false, speed: 21, alt: true }, { x: LANES_ONCOMING[0], away: false, speed: 33, alt: false },
+];
+const vehicles = [];
+for (const ln of LANES) {
+  ln.p = 0;
+  const n = ln.alt ? (MOBILE ? 4 : 8) : (MOBILE ? 3 : 5), list = [];
+  for (let k = 0; k < n; k++) {
+    const semi = ln.alt && k % 2 === 0;
+    const tpl = semi ? template('semi', Math.random() * SEMIS.length | 0) : template(pick(CAR_KINDS), pick(CAR_COLORS));
+    const g = tpl.group.clone();
+    if (!ln.away) g.rotation.y = Math.PI;
+    g.position.x = ln.x; scene.add(g);
+    list.push({ g, lane: ln, len: tpl.L, off: 0 });
+  }
+  const free = LOOP - list.reduce((a, v) => a + v.len, 0);
+  const w = list.map(() => .6 + Math.random() * .8), wsum = w.reduce((a, b) => a + b, 0);
+  let cum = Math.random() * 20;
+  list.forEach((v, k) => { v.off = cum + v.len / 2; cum += v.len + free * w[k] / wsum; });
+  vehicles.push(...list);
+}
+function placeVehicle(v, cz) {
+  const s = (v.off + v.lane.p) % LOOP;
+  v.g.position.z = v.lane.away ? cz + BACK - s : cz - (LOOP - BACK) + s;
+}
+for (const v of vehicles) placeVehicle(v, camera.position.z);
 
 /* --- Satelitné mýto: GPS satelity → auto (palubná jednotka) → Python → databáza --- */
 function label(text, color) {
@@ -1197,14 +1392,13 @@ function frame() {
   camera.lookAt(look);
 
   const cz = camera.position.z;
-  if (!REDUCED) for (const v of vehicles) {
+  if (!REDUCED) for (const ln of LANES) ln.p += ln.speed * dt;
+  for (const v of vehicles) {
     const prev = v.g.position.z;
-    v.g.position.z += (v.away ? -1 : 1) * v.speed * dt;
+    placeVehicle(v, cz);
     const z = v.g.position.z;
-    if (v.away) {
-      for (const gt of gantries) if (prev > gt.z && z <= gt.z) { gt.flash = 1; send(vTmp.set(v.lane, 6.6, gt.z), 'sec'); hudPass.textContent = ++passes; }
-      if (z < cz - 420) v.g.position.z = cz + 25 + Math.random() * 30;
-    } else if (z > cz + 25) v.g.position.z = cz - 380 - Math.random() * 60;
+    if (!REDUCED && v.lane.away)   // prejazd pod bránou (pri návrate na začiatok pásu z rastie, takže sa nezaráta)
+      for (const gt of gantries) if (prev > gt.z && z <= gt.z) { gt.flash = 1; send(vTmp.set(v.lane.x, 6.6, gt.z), 'sec'); hudPass.textContent = ++passes; }
   }
   for (const gt of gantries) { gt.flash = Math.max(0, gt.flash - dt * 2.5); gt.led.color.setRGB(.3 + gt.flash * 1.5, .55 + gt.flash * 2.5, .96 + gt.flash * 5); }
   // satelity obiehajú
